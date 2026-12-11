@@ -45,6 +45,7 @@
   const CURRENT_PRICE_OVERRIDES = {};
   // Local promotional list prices: sale prices remain synced from the supplier.
   const REGULAR_PRICE_KZT_OVERRIDES = { '4995061': 186880, '4998004': 222880 };
+  Object.assign(REGULAR_PRICE_KZT_OVERRIDES, window.OMOIKIRI_INITIAL_OLD_PRICE_KZT || {});
   let applyingRequestedColor = false;
   let userChangedColor = false;
   const lastSelectedAttributes = {};
