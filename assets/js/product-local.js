@@ -43,6 +43,8 @@
     'om-01': ['be', 'sa']
   };
   const CURRENT_PRICE_OVERRIDES = {};
+  // Local promotional list prices: sale prices remain synced from the supplier.
+  const REGULAR_PRICE_KZT_OVERRIDES = { '4995061': 186880, '4998004': 222880 };
   let applyingRequestedColor = false;
   let userChangedColor = false;
   const lastSelectedAttributes = {};
@@ -59,11 +61,17 @@
     return CURRENT_PRICE_OVERRIDES[slug] || 0;
   }
 
+  function regularPriceKzt(variation) {
+    const override = REGULAR_PRICE_KZT_OVERRIDES[String(variation?.sku || '')];
+    return override || roundOldKzt(Number(variation?.display_regular_price || variation?.display_price || 0));
+  }
+
   async function loadLivePrices() {
     try {
       const response = await fetch('/api/prices');
       if (!response.ok) return;
-      const { bySku = {}, regularBySku = {}, bySlug = {} } = await response.json();
+      const { bySku = {}, regularBySku = {}, bySlug = {}, oldPriceKztBySku = {} } = await response.json();
+      Object.assign(REGULAR_PRICE_KZT_OVERRIDES, oldPriceKztBySku);
       const form = document.querySelector('form.variations_form[data-product_variations]');
       if (form) {
         const variations = JSON.parse(form.getAttribute('data-product_variations') || '[]');
@@ -85,7 +93,10 @@
           const price = roundKzt(rub);
           CURRENT_PRICE_OVERRIDES[productSlug()] = price;
           document.querySelectorAll('.card_actions .rrc, .summary .rrc, .summary .price').forEach((node) => {
-            node.innerHTML = singlePriceHtml(formatKzt(price));
+            const oldPrice = REGULAR_PRICE_KZT_OVERRIDES[productSku()];
+            node.innerHTML = oldPrice > price
+              ? salePriceHtml(formatKzt(oldPrice), formatKzt(price))
+              : singlePriceHtml(formatKzt(price));
             markKztDone(node);
           });
         }
@@ -133,7 +144,8 @@
     0x2116: 0xB9, 0x0454: 0xBA, 0x00BB: 0xBB, 0x0458: 0xBC,
     0x0405: 0xBD, 0x0455: 0xBE, 0x0457: 0xBF
   };
-  const MOJIBAKE_RE = /(?:[\u0420\u0421][\u0080-\u00BF\u039C\u0400-\u040F\u0450-\u045F\u2018-\u203A\u20AC\u2122]|\u0432\u0402|\u0412[\u00A9\u00AB\u00BB\u00B0])/;
+  // U+0406 (І) is a normal Kazakh letter: РІ/СІ in words must not be decoded.
+  const MOJIBAKE_RE = /(?:[\u0420\u0421][\u0080-\u00BF\u039C\u0400-\u0405\u0407-\u040F\u0450-\u045F\u2018-\u203A\u20AC\u2122]|\u0432\u0402|\u0412[\u00A9\u00AB\u00BB\u00B0])/;
   const decoder = typeof TextDecoder !== 'undefined' ? new TextDecoder('utf-8') : null;
   const REPLACEMENT_CHAR_RE = /\uFFFD/;
 
@@ -1104,9 +1116,16 @@
       if (!regular && !sale) return;
 
       if (regular && sale && regular !== sale) {
-        node.innerHTML = salePriceHtml(formatKzt(roundOldKzt(regular)), formatKzt(roundKzt(sale)));
+        node.innerHTML = salePriceHtml(
+          formatKzt(regularPriceKzt({ sku: productSku(), display_regular_price: regular, display_price: sale })),
+          formatKzt(roundKzt(sale))
+        );
       } else {
-        node.innerHTML = singlePriceHtml(formatKzt(currentPriceOverride() || roundKzt(sale || regular)));
+        const price = currentPriceOverride() || roundKzt(sale || regular);
+        const oldPrice = REGULAR_PRICE_KZT_OVERRIDES[productSku()];
+        node.innerHTML = oldPrice > price
+          ? salePriceHtml(formatKzt(oldPrice), formatKzt(price))
+          : singlePriceHtml(formatKzt(price));
       }
       markKztDone(node);
     });
@@ -1125,8 +1144,13 @@
     const regular = Number(variation.display_regular_price || sale || 0);
     if (!sale && !regular) return '';
 
-    const saleKzt = formatKzt(currentPriceOverride() || roundKzt(sale || regular));
-    const regularKzt = formatKzt(roundOldKzt(regular));
+    const currentKzt = currentPriceOverride() || roundKzt(sale || regular);
+    const saleKzt = formatKzt(currentKzt);
+    if (Object.prototype.hasOwnProperty.call(REGULAR_PRICE_KZT_OVERRIDES, String(variation.sku))) {
+      const oldPrice = REGULAR_PRICE_KZT_OVERRIDES[String(variation.sku)];
+      return oldPrice > currentKzt ? salePriceHtml(formatKzt(oldPrice), saleKzt) : singlePriceHtml(saleKzt);
+    }
+    const regularKzt = formatKzt(regularPriceKzt(variation));
     if (regular && sale && regular !== sale) {
       return salePriceHtml(regularKzt, saleKzt);
     }
@@ -1271,6 +1295,7 @@
   }
 
   function isDiscontinuedSlugColor(slug, colorCode) {
+    if (['kitagawa-86-lb', 'yamakawa-75-u-i'].includes(slug) && String(colorCode || '').toLowerCase() === 'az') return true;
     const colors = DISCONTINUED_BY_SLUG_COLOR[slug] || [];
     return colors.includes(String(colorCode || '').toLowerCase());
   }
@@ -1678,10 +1703,17 @@
     const color = variation?.attributes?.attribute_pa_color;
     if (productSlug() === 'kinaru-pro-86-u-i' && ['cn', 'wg', 'wh', 'gb', 'mo'].includes(color)) {
       const base = '/assets/remote/omoikiri.ru/wp-content/uploads/2024/09/kinaru-pro-' + color;
-      return [base + '.png', base + '-1.png', base + '-2.png'];
+      return [base + '-1.png', base + '-2.png'];
     }
 
+    const primaryId = String(variation?.image_id || '');
+    const primarySources = [variation?.image?.src, variation?.image?.full_src, variation?.image?.url]
+      .filter(Boolean);
     return (variation?.variation_gallery_images || [])
+      .filter((image) => !(
+        (primaryId && String(image.image_id) === primaryId) ||
+        [image.src, image.full_src, image.url].some((src) => src && primarySources.includes(src))
+      ))
       .map((image) => image.src || image.full_src || image.url)
       .filter(Boolean);
   }
@@ -1692,8 +1724,11 @@
     const container = document.querySelector('.second_image');
     if (!container) return;
 
-    const images = productGalleryImages(variation).slice(1, 3);
+    const images = productGalleryImages(variation).slice(0, 2);
     document.body.classList.toggle('dealer-sink-gallery', images.length > 0);
+    document.querySelectorAll('.select_view#first, .select_view#second').forEach((dot) => {
+      dot.style.display = images.length > 1 ? '' : 'none';
+    });
     const key = images.join('|');
     if (container.dataset.dealerGalleryKey === key) return;
     container.dataset.dealerGalleryKey = key;
@@ -1719,7 +1754,7 @@
       }
     });
 
-    if (image.hasAttribute('srcset')) image.removeAttribute('srcset');
+    if (image.dataset.dealerResponsiveProduct !== '1' && image.hasAttribute('srcset')) image.removeAttribute('srcset');
     if (image.hasAttribute('data-srcset')) image.removeAttribute('data-srcset');
   }
 
@@ -1738,9 +1773,23 @@
     if (!container) return;
 
     const variation = variationData();
-    const image = productGalleryImages(variation)[0] || variationImage(variation);
+    const image = variationImage(variation);
     renderProductGallery(variation);
     if (!image) return;
+
+    function setResponsiveSource(element) {
+      const primary = variation?.image;
+      if (image === primary?.src && primary.full_src && primary.full_src !== image &&
+          Number(primary.src_w) > 0 && Number(primary.full_src_w) > Number(primary.src_w)) {
+        element.dataset.dealerResponsiveProduct = '1';
+        element.setAttribute('srcset', `${image} ${primary.src_w}w, ${primary.full_src} ${primary.full_src_w}w`);
+        element.setAttribute('sizes', '(max-width: 1023px) 300px, min(50vw, 600px)');
+      } else {
+        delete element.dataset.dealerResponsiveProduct;
+        element.removeAttribute('srcset');
+        element.removeAttribute('sizes');
+      }
+    }
 
     const current = container.querySelector('img');
     if (current) {
@@ -1748,13 +1797,15 @@
       const currentUrl = new URL(localizeOmoikiriUrl(currentSrc), window.location.href).href;
       const nextUrl = new URL(image, window.location.href).href;
       if (currentUrl === nextUrl) {
+        setResponsiveSource(current);
         localizeImageElement(current);
         return;
       }
 
+      current.removeAttribute('srcset');
       current.setAttribute('src', image);
       current.setAttribute('data-src', image);
-      current.removeAttribute('srcset');
+      setResponsiveSource(current);
       current.removeAttribute('data-srcset');
       current.onerror = function () {
         const fallback = variationData()?.image?.full_src || variationData()?.image?.url || '';
@@ -1767,6 +1818,7 @@
 
     const img = document.createElement('img');
     img.src = image;
+    setResponsiveSource(img);
     img.alt = variation?.image?.alt || variation?.image?.title || document.querySelector('.prod_title, h1')?.textContent.trim() || '';
     img.loading = 'eager';
     img.decoding = 'async';

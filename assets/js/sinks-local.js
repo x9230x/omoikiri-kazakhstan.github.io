@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   window.DEALER_LOCAL_CATALOG = true;
 
   const FAVORITES_KEY = 'omoikiri:favorites';
@@ -67,6 +67,13 @@
   const productDetailsCache = new Map();
   const productImageProbeCache = new Map();
   const productKeys = new Set();
+  const omishimaColors = ['cr', 'dg', 'sg', 'bl', 'wh-glossy', 'wh'];
+  const sinkColorOrder = [
+    'gr', 'sa', 'be', 'gm', 'pa', 'lg', 'bl', 'in',
+    'az', 'cn', 'cc', 'cr', 'dg', 'es', 'ol', 'pe',
+    'rg', 'rg-glossy', 'sl', 'silver-matt', 'sb', 'sg', 'wg', 'si',
+    'wh', 'wh-glossy', 'gb', 'mo', 'pl', 'dc', 'ch', 'ev'
+  ];
   const colorNames = {
     az: 'азур',
     be: 'бежевый',
@@ -74,7 +81,9 @@
     cc: 'кофе',
     ch: 'шоколад',
     cn: 'карбон',
+    cr: 'cream',
     dc: 'темный шоколад',
+    dg: 'dust grey',
     es: 'эверест',
     ev: 'эверест',
     gb: 'графит',
@@ -91,6 +100,7 @@
     rg: 'розовое золото',
     sa: 'сахара',
     sb: 'серо-бежевый',
+    sg: 'stone grey',
     sl: 'сицилийский лимон',
     wh: 'белый',
     wg: 'белое золото',
@@ -98,6 +108,33 @@
   };
   const CURRENT_PRICE_OVERRIDES = {};
   let livePricesBySlug = {};
+  let manualOldPricesBySku = {};
+
+  function updateSaleBadges() {
+    document.querySelectorAll('ul.products li.product').forEach((product) => {
+      const link = product.querySelector('a[href*="/product/"]');
+      const slug = (link?.getAttribute('href') || '').match(/\/product\/([^/?#]+)/)?.[1];
+      const variants = Object.values(livePricesBySlug[slug] || {});
+      if (!variants.length) return;
+      const onSale = variants.some((variant) => {
+        const current = Number(variant.rub);
+        if (!(current > 0)) return false;
+        if (Object.prototype.hasOwnProperty.call(manualOldPricesBySku, variant.sku)) {
+          return Number(manualOldPricesBySku[variant.sku]) > roundKzt(current);
+        }
+        return Number(variant.regular) > current;
+      });
+      product.classList.toggle('sale', onSale);
+      const badges = product.querySelectorAll('.onsale');
+      if (!onSale) badges.forEach((badge) => badge.remove());
+      else if (!badges.length && link) {
+        const badge = document.createElement('span');
+        badge.className = 'onsale';
+        badge.textContent = 'Sale!';
+        link.prepend(badge);
+      }
+    });
+  }
   let catalogPricesBySlug = new Map();
   let catalogPricesPromise = null;
 
@@ -119,6 +156,8 @@
       if (!response.ok) return;
       const data = await response.json();
       livePricesBySlug = data.bySlug || {};
+      manualOldPricesBySku = data.oldPriceKztBySku || {};
+      updateSaleBadges();
       convertPriceText(document);
       updatePriceSliderForColor(selectedFilters());
       applyFilters();
@@ -559,8 +598,9 @@
 
       .dealer-static-catalog .prdctfltr_widget_title {
         user-select: none;
-        font-family: "GothamProBold", Arial, sans-serif !important;
-        font-weight: 700 !important;
+        font-family: "GothamProMedium", Arial, sans-serif !important;
+        font-weight: 500 !important;
+        font-synthesis: none;
       }
 
       .dealer-static-catalog .prdctfltr_filter .prdctfltr_add_scroll {
@@ -971,6 +1011,7 @@
   }
 
   function isDiscontinuedSlugColor(slug, colorCode) {
+    if (['kitagawa-86-lb', 'yamakawa-75-u-i'].includes(slug) && String(colorCode || '').toLowerCase() === 'az') return true;
     const colors = DISCONTINUED_BY_SLUG_COLOR[slug] || [];
     const override = adminCatalogOverrides.get(String(slug || '').toLowerCase());
     return colors.includes(String(colorCode || '').toLowerCase())
@@ -1275,8 +1316,38 @@
     }
   }
 
+  function renderFixedSalePrice(product) {
+    const slug = productSlug(product);
+    const variants = livePricesBySlug[slug];
+    const color = selectedColorCode(product);
+    const variant = variants?.[color] || variants?.default;
+    const sku = String(variant?.sku || '');
+    if (!Object.prototype.hasOwnProperty.call(manualOldPricesBySku, sku)) return;
+
+    const rub = Number(variant.rub);
+    const oldKzt = Number(manualOldPricesBySku[sku]);
+    if (!(rub > 0) || !(oldKzt > 0)) return;
+    const currentKzt = roundKzt(rub);
+    const price = product.querySelector('a[href*="/product/"] .price');
+    if (!price) return;
+
+    const signature = `${sku}:${rub}:${oldKzt}`;
+    const displayed = price.textContent.replace(/\s+/g, ' ').trim();
+    const expected = oldKzt > currentKzt
+      ? `${formatKzt(oldKzt)} ${formatKzt(currentKzt)}`
+      : formatKzt(currentKzt);
+    if (price.dataset.dealerFixedSalePrice === signature &&
+        displayed === expected.replace(/\s+/g, ' ').trim()) return;
+    const amount = `<span class="woocommerce-Price-amount amount" data-original-rub="${rub}">${formatKzt(currentKzt)}</span>`;
+    price.innerHTML = oldKzt > currentKzt
+      ? `<del>${formatKzt(oldKzt)}</del> <ins>${amount}</ins>`
+      : amount;
+    price.dataset.dealerFixedSalePrice = signature;
+  }
+
   function convertPriceText(root) {
     (root || document).querySelectorAll('ul.products .woocommerce-Price-amount.amount').forEach(convertPriceAmount);
+    (root || document).querySelectorAll('ul.products li.product').forEach(renderFixedSalePrice);
     (root || document).querySelectorAll('.price .screen-reader-text').forEach((node) => {
       node.setAttribute('aria-hidden', 'true');
     });
@@ -1838,7 +1909,58 @@
   }
 
   function productMeta(product) {
-    return catalogMeta[productSlug(product)] || {};
+    const slug = productSlug(product);
+    const meta = catalogMeta[slug] || {};
+    return slug.startsWith('omishima-') ? { ...meta, colors: omishimaColors } : meta;
+  }
+
+  function alignSinkFilterOptions() {
+    if (document.body.classList.contains('term-sinks')) document.querySelectorAll('.prdctfltr_pa_color label.prdctfltr_ft_az').forEach(el => el.remove());
+    if (!document.body.classList.contains('term-sinks')) return;
+
+    const shapes = document.querySelector('.prdctfltr_pa_sink_shape .prdctfltr_checkboxes');
+    const angle = shapes?.querySelector('label.prdctfltr_ft_angle');
+    const oval = shapes?.querySelector('label.prdctfltr_ft_oval');
+    if (angle && oval) shapes.insertBefore(angle, oval);
+
+    const colors = document.querySelector('.prdctfltr_pa_color .prdctfltr_checkboxes');
+    if (!colors) return;
+    for (const [code, name, imageName] of [
+      ['cr', 'cream', '33.jpg'],
+      ['dg', 'dust grey', '81.jpg'],
+      ['sg', 'stone grey', '82.jpg']
+    ]) {
+      if (colors.querySelector(`label.prdctfltr_ft_${code}`)) continue;
+      const label = document.createElement('label');
+      label.className = `prdctfltr_ft_${code}`;
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.value = code;
+      const block = document.createElement('span');
+      block.className = 'prdctfltr_customize_block prdctfltr_customize';
+      const imageWrap = document.createElement('span');
+      imageWrap.className = 'prdctfltr_customize_image';
+      const image = document.createElement('img');
+      image.src = `${root}assets/remote/omoikiri.ru/product/c/${imageName}`;
+      image.alt = '';
+      image.style.height = '20px';
+      imageWrap.appendChild(image);
+      const tooltip = document.createElement('span');
+      tooltip.className = 'prdctfltr_tooltip';
+      const tooltipText = document.createElement('span');
+      tooltipText.textContent = name;
+      tooltip.appendChild(tooltipText);
+      const searchText = document.createElement('span');
+      searchText.className = 'prdctfltr_customization_search';
+      searchText.textContent = name;
+      block.append(imageWrap, tooltip, searchText);
+      label.append(input, block);
+      colors.appendChild(label);
+    }
+    for (const code of sinkColorOrder) {
+      const label = colors.querySelector(`label.prdctfltr_ft_${code}`);
+      if (label) colors.appendChild(label);
+    }
   }
 
   function hydrateProductMeta(product) {
@@ -2903,6 +3025,7 @@
 
   function init() {
     addStyle();
+    alignSinkFilterOptions();
     document.body.classList.toggle('dealer-meta-loading', hasCatalogUrlFilters());
     disableRemoteCatalogLoaders();
     guardRemoteFilterAlerts();
@@ -2965,6 +3088,7 @@
       });
 
       if (touchedProducts) {
+        updateSaleBadges();
         disableRemoteCatalogLoaders();
         hydrateCatalogMeta();
         removeDiscontinuedProducts();

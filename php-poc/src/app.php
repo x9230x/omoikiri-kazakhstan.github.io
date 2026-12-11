@@ -166,11 +166,12 @@ function catalog_file(): array
 
 function live_prices(PDO $db): array
 {
+    $previousSalePrices = (object) ['4995061' => 186880, '4998004' => 222880];
     $empty = ['bySku' => new stdClass(), 'regularBySku' => new stdClass(),
-        'bySlug' => new stdClass(), 'fetchedAt' => null];
+        'bySlug' => new stdClass(), 'oldPriceKztBySku' => $previousSalePrices, 'fetchedAt' => null];
     $row = $db->query('SELECT payload, fetched_at FROM ru_price_snapshot WHERE id = 1')->fetch();
     if (!$row || !$row['payload']) {
-        return $empty;
+        return apply_price_campaign($empty);
     }
     $snapshot = json_decode($row['payload'], true, 512, JSON_THROW_ON_ERROR);
     $saved = $snapshot['prices'] ?? [];
@@ -221,8 +222,10 @@ function live_prices(PDO $db): array
             $regularBySku[$sku] = (int) $regular;
         }
     }
-    return ['bySku' => (object) $bySku, 'regularBySku' => (object) $regularBySku,
-        'bySlug' => (object) $bySlug, 'fetchedAt' => $row['fetched_at']];
+    return apply_price_campaign(['bySku' => (object) $bySku, 'regularBySku' => (object) $regularBySku,
+        'bySlug' => (object) $bySlug,
+        'oldPriceKztBySku' => $previousSalePrices,
+        'fetchedAt' => $row['fetched_at']]);
 }
 
 function serve_static(string $path): void
@@ -475,6 +478,7 @@ function run_app(): void
 }
 
 require_once __DIR__ . '/storefront.php';
+require_once __DIR__ . '/price-campaign.php';
 require_once __DIR__ . '/admin.php';
 require_once __DIR__ . '/stock.php';
 require_once __DIR__ . '/sync.php';

@@ -1,0 +1,744 @@
+{
+  "effectiveDate": "2026-12-11",
+  "sourceSha256": "c6a27fbd08ba4fffbcdf4b63c266d576983ec7adafd2a39d35a4c84955e19ff5",
+  "prices": {
+    "4998001": {
+      "slug": "pure-drop-1-0",
+      "color": "default",
+      "newRub": 17188,
+      "previousRub": 16288,
+      "previousKzt": 99880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 99880
+    },
+    "4998004": {
+      "slug": "pure-drop-2-1-4s",
+      "color": "default",
+      "newRub": 34388,
+      "previousRub": 32688,
+      "previousKzt": 199880,
+      "previousCrossedKzt": 222880,
+      "oldDisplayKzt": 222880
+    },
+    "4998028": {
+      "slug": "pure-drop-lite",
+      "color": "default",
+      "newRub": 11288,
+      "previousRub": 10688,
+      "previousKzt": 65880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 65880
+    },
+    "4998031": {
+      "slug": "pure-drop-soft",
+      "color": "default",
+      "newRub": 13888,
+      "previousRub": 13188,
+      "previousKzt": 80880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 80880
+    },
+    "4995003": {
+      "slug": "om-01",
+      "color": "ab-022",
+      "newRub": 4088,
+      "previousRub": 8088,
+      "previousKzt": 49880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 49880
+    },
+    "4995009": {
+      "slug": "om-01",
+      "color": "si",
+      "newRub": 4088,
+      "previousRub": 8088,
+      "previousKzt": 49880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 49880
+    },
+    "4995076": {
+      "slug": "om-05",
+      "color": "bn",
+      "newRub": 6888,
+      "previousRub": 10188,
+      "previousKzt": 62880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 62880
+    },
+    "4995077": {
+      "slug": "om-05",
+      "color": "c",
+      "newRub": 6888,
+      "previousRub": 10188,
+      "previousKzt": 62880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 62880
+    },
+    "4995054": {
+      "slug": "om-05",
+      "color": "gb",
+      "newRub": 6888,
+      "previousRub": 10188,
+      "previousKzt": 62880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 62880
+    },
+    "4995080": {
+      "slug": "om-05",
+      "color": "gm",
+      "newRub": 6888,
+      "previousRub": 10188,
+      "previousKzt": 62880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 62880
+    },
+    "4995075": {
+      "slug": "om-05",
+      "color": "lg",
+      "newRub": 6888,
+      "previousRub": 10188,
+      "previousKzt": 62880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 62880
+    },
+    "4995053": {
+      "slug": "om-05",
+      "color": "lg-gb",
+      "newRub": 6888,
+      "previousRub": 10188,
+      "previousKzt": 62880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 62880
+    },
+    "4995092": {
+      "slug": "om-06",
+      "color": "bn",
+      "newRub": 9188,
+      "previousRub": 13088,
+      "previousKzt": 79880,
+      "previousCrossedKzt": 98880,
+      "oldDisplayKzt": 98880
+    },
+    "4995091": {
+      "slug": "om-06",
+      "color": "c",
+      "newRub": 9188,
+      "previousRub": 13088,
+      "previousKzt": 79880,
+      "previousCrossedKzt": 98880,
+      "oldDisplayKzt": 98880
+    },
+    "4995093": {
+      "slug": "om-06",
+      "color": "gb",
+      "newRub": 9188,
+      "previousRub": 13088,
+      "previousKzt": 79880,
+      "previousCrossedKzt": 98880,
+      "oldDisplayKzt": 98880
+    },
+    "4995094": {
+      "slug": "om-06",
+      "color": "lg",
+      "newRub": 9188,
+      "previousRub": 13088,
+      "previousKzt": 79880,
+      "previousCrossedKzt": 98880,
+      "oldDisplayKzt": 98880
+    },
+    "4995089": {
+      "slug": "om-07",
+      "color": "bn",
+      "newRub": 9188,
+      "previousRub": 13088,
+      "previousKzt": 79880,
+      "previousCrossedKzt": 98880,
+      "oldDisplayKzt": 98880
+    },
+    "4995088": {
+      "slug": "om-07",
+      "color": "c",
+      "newRub": 9188,
+      "previousRub": 13088,
+      "previousKzt": 79880,
+      "previousCrossedKzt": 98880,
+      "oldDisplayKzt": 98880
+    },
+    "4995090": {
+      "slug": "om-07",
+      "color": "gb",
+      "newRub": 9188,
+      "previousRub": 13088,
+      "previousKzt": 79880,
+      "previousCrossedKzt": 98880,
+      "oldDisplayKzt": 98880
+    },
+    "4995097": {
+      "slug": "om-07",
+      "color": "lg",
+      "newRub": 9488,
+      "previousRub": 13688,
+      "previousKzt": 83880,
+      "previousCrossedKzt": 103880,
+      "oldDisplayKzt": 103880
+    },
+    "4995098": {
+      "slug": "om-08",
+      "color": "bn",
+      "newRub": 4888,
+      "previousRub": 8188,
+      "previousKzt": 50880,
+      "previousCrossedKzt": 69880,
+      "oldDisplayKzt": 69880
+    },
+    "4995081": {
+      "slug": "om-08",
+      "color": "c",
+      "newRub": 4888,
+      "previousRub": 8188,
+      "previousKzt": 50880,
+      "previousCrossedKzt": 69880,
+      "oldDisplayKzt": 69880
+    },
+    "4995079": {
+      "slug": "om-08",
+      "color": "gb",
+      "newRub": 4888,
+      "previousRub": 8188,
+      "previousKzt": 50880,
+      "previousCrossedKzt": 69880,
+      "oldDisplayKzt": 69880
+    },
+    "4995086": {
+      "slug": "om-08",
+      "color": "gm",
+      "newRub": 4888,
+      "previousRub": 8188,
+      "previousKzt": 50880,
+      "previousCrossedKzt": 69880,
+      "oldDisplayKzt": 69880
+    },
+    "4995085": {
+      "slug": "om-08",
+      "color": "lg",
+      "newRub": 4888,
+      "previousRub": 8188,
+      "previousKzt": 50880,
+      "previousCrossedKzt": 69880,
+      "oldDisplayKzt": 69880
+    },
+    "4995099": {
+      "slug": "om-09-sensor",
+      "color": "bn",
+      "newRub": 20688,
+      "previousRub": 25888,
+      "previousKzt": 158880,
+      "previousCrossedKzt": 230880,
+      "oldDisplayKzt": 230880
+    },
+    "4995087": {
+      "slug": "om-09-sensor",
+      "color": "c",
+      "newRub": 20688,
+      "previousRub": 25888,
+      "previousKzt": 158880,
+      "previousCrossedKzt": 230880,
+      "oldDisplayKzt": 230880
+    },
+    "4995101": {
+      "slug": "om-09-sensor",
+      "color": "gb",
+      "newRub": 20688,
+      "previousRub": 25888,
+      "previousKzt": 158880,
+      "previousCrossedKzt": 230880,
+      "oldDisplayKzt": 230880
+    },
+    "4995106": {
+      "slug": "om-09-sensor",
+      "color": "gm",
+      "newRub": 20688,
+      "previousRub": 25888,
+      "previousKzt": 158880,
+      "previousCrossedKzt": 230880,
+      "oldDisplayKzt": 230880
+    },
+    "4995100": {
+      "slug": "om-09-sensor",
+      "color": "lg",
+      "newRub": 20688,
+      "previousRub": 25888,
+      "previousKzt": 158880,
+      "previousCrossedKzt": 230880,
+      "oldDisplayKzt": 230880
+    },
+    "4995102": {
+      "slug": "om-10",
+      "color": "bn",
+      "newRub": 4188,
+      "previousRub": 6988,
+      "previousKzt": 42880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 42880
+    },
+    "4995109": {
+      "slug": "om-10",
+      "color": "c",
+      "newRub": 4188,
+      "previousRub": 6988,
+      "previousKzt": 42880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 42880
+    },
+    "4995103": {
+      "slug": "om-10",
+      "color": "gb",
+      "newRub": 4188,
+      "previousRub": 6988,
+      "previousKzt": 42880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 42880
+    },
+    "4995108": {
+      "slug": "om-10",
+      "color": "gm",
+      "newRub": 4188,
+      "previousRub": 6988,
+      "previousKzt": 42880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 42880
+    },
+    "4995107": {
+      "slug": "om-10",
+      "color": "lg",
+      "newRub": 4188,
+      "previousRub": 6988,
+      "previousKzt": 42880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 42880
+    },
+    "4998003": {
+      "slug": "mod-1-0",
+      "color": "default",
+      "newRub": 10388,
+      "previousRub": 9888,
+      "previousKzt": 60880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 60880
+    },
+    "4998032": {
+      "slug": "mod-2-0",
+      "color": "default",
+      "newRub": 8488,
+      "previousRub": 7988,
+      "previousKzt": 48880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 48880
+    },
+    "4998040": {
+      "slug": "mod-3-0",
+      "color": "default",
+      "newRub": 9288,
+      "previousRub": 8788,
+      "previousKzt": 53880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 53880
+    },
+    "4044.8028P": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "be",
+      "newRub": 35288,
+      "previousRub": 34688,
+      "previousKzt": 211880,
+      "previousCrossedKzt": 291880,
+      "oldDisplayKzt": 291880
+    },
+    "4047.8028P": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "bl",
+      "newRub": 36288,
+      "previousRub": 35688,
+      "previousKzt": 217880,
+      "previousCrossedKzt": 291880,
+      "oldDisplayKzt": 291880
+    },
+    "4011.8028": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "bn",
+      "newRub": 36288,
+      "previousRub": 35688,
+      "previousKzt": 217880,
+      "previousCrossedKzt": 291880,
+      "oldDisplayKzt": 291880
+    },
+    "4146.8028": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "c",
+      "newRub": 34288,
+      "previousRub": 33688,
+      "previousKzt": 205880,
+      "previousCrossedKzt": 283880,
+      "oldDisplayKzt": 283880
+    },
+    "4217.8028P": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "ca",
+      "newRub": 35288,
+      "previousRub": 34688,
+      "previousKzt": 211880,
+      "previousCrossedKzt": 291880,
+      "oldDisplayKzt": 291880
+    },
+    "4500.8028P": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "es",
+      "newRub": 35288,
+      "previousRub": 34688,
+      "previousKzt": 211880,
+      "previousCrossedKzt": 286880,
+      "oldDisplayKzt": 286880
+    },
+    "4284.8028": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "gb",
+      "newRub": 36288,
+      "previousRub": 35688,
+      "previousKzt": 217880,
+      "previousCrossedKzt": 291880,
+      "oldDisplayKzt": 291880
+    },
+    "4179.8028": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "gm",
+      "newRub": 36288,
+      "previousRub": 35688,
+      "previousKzt": 217880,
+      "previousCrossedKzt": 291880,
+      "oldDisplayKzt": 291880
+    },
+    "4219.8028P": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "gr",
+      "newRub": 35288,
+      "previousRub": 34688,
+      "previousKzt": 211880,
+      "previousCrossedKzt": 291880,
+      "oldDisplayKzt": 291880
+    },
+    "4178.8028": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "lg",
+      "newRub": 36288,
+      "previousRub": 35688,
+      "previousKzt": 217880,
+      "previousCrossedKzt": 291880,
+      "oldDisplayKzt": 291880
+    },
+    "4216.8028P": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "pa",
+      "newRub": 35288,
+      "previousRub": 34688,
+      "previousKzt": 211880,
+      "previousCrossedKzt": 291880,
+      "oldDisplayKzt": 291880
+    },
+    "4064.8028P": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "pl",
+      "newRub": 35288,
+      "previousRub": 34688,
+      "previousKzt": 211880,
+      "previousCrossedKzt": 291880,
+      "oldDisplayKzt": 291880
+    },
+    "4055.8028P": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "sa",
+      "newRub": 35288,
+      "previousRub": 34688,
+      "previousKzt": 211880,
+      "previousCrossedKzt": 291880,
+      "oldDisplayKzt": 291880
+    },
+    "4054.8028P": {
+      "slug": "nagano-pure-drop-lite",
+      "color": "wh",
+      "newRub": 35288,
+      "previousRub": 34688,
+      "previousKzt": 211880,
+      "previousCrossedKzt": 291880,
+      "oldDisplayKzt": 291880
+    },
+    "4998015": {
+      "slug": "m-complex-4",
+      "color": "default",
+      "newRub": 3088,
+      "previousRub": 2888,
+      "previousKzt": 17880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 17880
+    },
+    "4999037": {
+      "slug": "m-complex-5s",
+      "color": "default",
+      "newRub": 9888,
+      "previousRub": 9388,
+      "previousKzt": 57880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 57880
+    },
+    "4998057": {
+      "slug": "soft",
+      "color": "default",
+      "newRub": 3188,
+      "previousRub": 2988,
+      "previousKzt": 18880,
+      "previousCrossedKzt": 20880,
+      "oldDisplayKzt": 20880
+    },
+    "4998013": {
+      "slug": "v-complex-1",
+      "color": "default",
+      "newRub": 2788,
+      "previousRub": 2588,
+      "previousKzt": 15880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 15880
+    },
+    "4994355": {
+      "slug": "arita-sb",
+      "color": "gb",
+      "newRub": 27488,
+      "previousRub": 30588,
+      "previousKzt": 186880,
+      "previousCrossedKzt": 230880,
+      "oldDisplayKzt": 230880
+    },
+    "4994581": {
+      "slug": "asakawa-s",
+      "color": "bn",
+      "newRub": 37688,
+      "previousRub": 41888,
+      "previousKzt": 255880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 255880
+    },
+    "4994582": {
+      "slug": "asakawa-s",
+      "color": "c",
+      "newRub": 36788,
+      "previousRub": 40888,
+      "previousKzt": 249880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 249880
+    },
+    "4994579": {
+      "slug": "asakawa-s",
+      "color": "gb",
+      "newRub": 38588,
+      "previousRub": 42888,
+      "previousKzt": 261880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 261880
+    },
+    "4994583": {
+      "slug": "asakawa-s",
+      "color": "gm",
+      "newRub": 38588,
+      "previousRub": 42888,
+      "previousKzt": 261880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 261880
+    },
+    "4994580": {
+      "slug": "asakawa-s",
+      "color": "lg",
+      "newRub": 38588,
+      "previousRub": 42888,
+      "previousKzt": 261880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 261880
+    },
+    "4994591": {
+      "slug": "miyako",
+      "color": "bn",
+      "newRub": 22888,
+      "previousRub": 26888,
+      "previousKzt": 164880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 164880
+    },
+    "4994594": {
+      "slug": "miyako",
+      "color": "gb",
+      "newRub": 24588,
+      "previousRub": 28888,
+      "previousKzt": 176880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 176880
+    },
+    "4994592": {
+      "slug": "miyako",
+      "color": "gm",
+      "newRub": 24588,
+      "previousRub": 28888,
+      "previousKzt": 176880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 176880
+    },
+    "4994593": {
+      "slug": "miyako",
+      "color": "lg",
+      "newRub": 24588,
+      "previousRub": 28888,
+      "previousKzt": 176880,
+      "previousCrossedKzt": null,
+      "oldDisplayKzt": 176880
+    },
+    "4994368": {
+      "slug": "nara-2-plus",
+      "color": "bn",
+      "newRub": 47188,
+      "previousRub": 55488,
+      "previousKzt": 338880,
+      "previousCrossedKzt": 419880,
+      "oldDisplayKzt": 419880
+    },
+    "4994366": {
+      "slug": "nara-2-plus",
+      "color": "c",
+      "newRub": 46288,
+      "previousRub": 54488,
+      "previousKzt": 332880,
+      "previousCrossedKzt": 411880,
+      "oldDisplayKzt": 411880
+    },
+    "4994372": {
+      "slug": "nara-2-plus",
+      "color": "gb",
+      "newRub": 47988,
+      "previousRub": 56488,
+      "previousKzt": 344880,
+      "previousCrossedKzt": 427880,
+      "oldDisplayKzt": 427880
+    },
+    "4994486": {
+      "slug": "nara-2-plus",
+      "color": "lg",
+      "newRub": 47988,
+      "previousRub": 56488,
+      "previousKzt": 344880,
+      "previousCrossedKzt": 427880,
+      "oldDisplayKzt": 427880
+    },
+    "4994328": {
+      "slug": "nara",
+      "color": "bn",
+      "newRub": 39788,
+      "previousRub": 47988,
+      "previousKzt": 292880,
+      "previousCrossedKzt": 371880,
+      "oldDisplayKzt": 371880
+    },
+    "4994321": {
+      "slug": "nara",
+      "color": "c",
+      "newRub": 38888,
+      "previousRub": 46888,
+      "previousKzt": 286880,
+      "previousCrossedKzt": 362880,
+      "oldDisplayKzt": 362880
+    },
+    "4994370": {
+      "slug": "nara",
+      "color": "gb",
+      "newRub": 40688,
+      "previousRub": 48988,
+      "previousKzt": 298880,
+      "previousCrossedKzt": 378880,
+      "oldDisplayKzt": 378880
+    },
+    "4994484": {
+      "slug": "nara",
+      "color": "lg",
+      "newRub": 40688,
+      "previousRub": 48988,
+      "previousKzt": 298880,
+      "previousCrossedKzt": 378880,
+      "oldDisplayKzt": 378880
+    },
+    "4994329": {
+      "slug": "nara-s",
+      "color": "bn",
+      "newRub": 44188,
+      "previousRub": 51988,
+      "previousKzt": 317880,
+      "previousCrossedKzt": 394880,
+      "oldDisplayKzt": 394880
+    },
+    "4994322": {
+      "slug": "nara-s",
+      "color": "c",
+      "newRub": 43288,
+      "previousRub": 50988,
+      "previousKzt": 311880,
+      "previousCrossedKzt": 386880,
+      "oldDisplayKzt": 386880
+    },
+    "4994371": {
+      "slug": "nara-s",
+      "color": "gb",
+      "newRub": 45088,
+      "previousRub": 53088,
+      "previousKzt": 323880,
+      "previousCrossedKzt": 403880,
+      "oldDisplayKzt": 403880
+    },
+    "4994485": {
+      "slug": "nara-s",
+      "color": "lg",
+      "newRub": 45088,
+      "previousRub": 53088,
+      "previousKzt": 323880,
+      "previousCrossedKzt": 403880,
+      "oldDisplayKzt": 403880
+    },
+    "4994549": {
+      "slug": "okawa-2-plus",
+      "color": "bn",
+      "newRub": 25088,
+      "previousRub": 29488,
+      "previousKzt": 179880,
+      "previousCrossedKzt": 274880,
+      "oldDisplayKzt": 274880
+    },
+    "4994551": {
+      "slug": "okawa-2-plus",
+      "color": "gb",
+      "newRub": 25888,
+      "previousRub": 30488,
+      "previousKzt": 186880,
+      "previousCrossedKzt": 281880,
+      "oldDisplayKzt": 281880
+    },
+    "4994550": {
+      "slug": "okawa-2-plus",
+      "color": "gm",
+      "newRub": 25888,
+      "previousRub": 30488,
+      "previousKzt": 186880,
+      "previousCrossedKzt": 281880,
+      "oldDisplayKzt": 281880
+    },
+    "4994552": {
+      "slug": "okawa-2-plus",
+      "color": "lg",
+      "newRub": 25888,
+      "previousRub": 30488,
+      "previousKzt": 186880,
+      "previousCrossedKzt": 281880,
+      "oldDisplayKzt": 281880
+    }
+  }
+}

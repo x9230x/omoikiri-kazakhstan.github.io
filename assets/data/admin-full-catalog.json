@@ -895,7 +895,7 @@
       {
         "color": "gb",
         "sku": "4994355",
-        "price": 30588
+        "price": 27488
       }
     ]
   },
@@ -915,27 +915,27 @@
       {
         "color": "gm",
         "sku": "4994583",
-        "price": 42888
+        "price": 38588
       },
       {
         "color": "lg",
         "sku": "4994580",
-        "price": 42888
+        "price": 38588
       },
       {
         "color": "bn",
         "sku": "4994581",
-        "price": 41888
+        "price": 37688
       },
       {
         "color": "gb",
         "sku": "4994579",
-        "price": 42888
+        "price": 38588
       },
       {
         "color": "c",
         "sku": "4994582",
-        "price": 40888
+        "price": 36788
       }
     ]
   },
@@ -4896,20 +4896,20 @@
   {
     "slug": "m-complex-4",
     "name": "M-Complex 4",
-    "sku": "",
+    "sku": "4998015",
     "category": "filters",
     "colors": [],
     "variations": [],
-    "price": 17880
+    "price": 18880
   },
   {
     "slug": "m-complex-5s",
     "name": "M-Complex 5S",
-    "sku": "",
+    "sku": "4999037",
     "category": "filters",
     "colors": [],
     "variations": [],
-    "price": 57880
+    "price": 60880
   },
   {
     "slug": "makkari-2-plus-sb",
@@ -5485,22 +5485,22 @@
       {
         "color": "gm",
         "sku": "4994592",
-        "price": 28888
+        "price": 24588
       },
       {
         "color": "lg",
         "sku": "4994593",
-        "price": 28888
+        "price": 24588
       },
       {
         "color": "gb",
         "sku": "4994594",
-        "price": 28888
+        "price": 24588
       },
       {
         "color": "bn",
         "sku": "4994591",
-        "price": 26888
+        "price": 22888
       }
     ]
   },
@@ -5555,29 +5555,29 @@
   {
     "slug": "mod-1-0",
     "name": "Mod 1.0",
-    "sku": "",
+    "sku": "4998003",
     "category": "filters",
     "colors": [],
     "variations": [],
-    "price": 60880
+    "price": 63880
   },
   {
     "slug": "mod-2-0",
     "name": "Mod 2.0",
-    "sku": "",
+    "sku": "4998032",
     "category": "filters",
     "colors": [],
     "variations": [],
-    "price": 48880
+    "price": 51880
   },
   {
     "slug": "mod-3-0",
     "name": "Mod 3.0",
-    "sku": "",
+    "sku": "4998040",
     "category": "filters",
     "colors": [],
     "variations": [],
-    "price": 53880
+    "price": 56880
   },
   {
     "slug": "mori",
@@ -5850,72 +5850,72 @@
       {
         "color": "bn",
         "sku": "4011.8028",
-        "price": 35688
+        "price": 36288
       },
       {
         "color": "c",
         "sku": "4146.8028",
-        "price": 33688
+        "price": 34288
       },
       {
         "color": "gb",
         "sku": "4284.8028",
-        "price": 35688
+        "price": 36288
       },
       {
         "color": "gm",
         "sku": "4179.8028",
-        "price": 35688
+        "price": 36288
       },
       {
         "color": "lg",
         "sku": "4178.8028",
-        "price": 35688
+        "price": 36288
       },
       {
         "color": "gr",
         "sku": "4219.8028P",
-        "price": 34688
+        "price": 35288
       },
       {
         "color": "sa",
         "sku": "4055.8028P",
-        "price": 34688
+        "price": 35288
       },
       {
         "color": "be",
         "sku": "4044.8028P",
-        "price": 34688
+        "price": 35288
       },
       {
         "color": "ca",
         "sku": "4217.8028P",
-        "price": 34688
+        "price": 35288
       },
       {
         "color": "pa",
         "sku": "4216.8028P",
-        "price": 34688
+        "price": 35288
       },
       {
         "color": "bl",
         "sku": "4047.8028P",
-        "price": 35688
+        "price": 36288
       },
       {
         "color": "es",
         "sku": "4500.8028P",
-        "price": 34688
+        "price": 35288
       },
       {
         "color": "wh",
         "sku": "4054.8028P",
-        "price": 34688
+        "price": 35288
       },
       {
         "color": "pl",
         "sku": "4064.8028P",
-        "price": 34688
+        "price": 35288
       }
     ]
   },
@@ -6246,22 +6246,22 @@
       {
         "color": "gb",
         "sku": "4994370",
-        "price": 48988
+        "price": 40688
       },
       {
         "color": "bn",
         "sku": "4994328",
-        "price": 47988
+        "price": 39788
       },
       {
         "color": "lg",
         "sku": "4994484",
-        "price": 48988
+        "price": 40688
       },
       {
         "color": "c",
         "sku": "4994321",
-        "price": 46888
+        "price": 38888
       }
     ]
   },
@@ -6280,22 +6280,22 @@
       {
         "color": "gb",
         "sku": "4994372",
-        "price": 56488
+        "price": 47988
       },
       {
         "color": "bn",
         "sku": "4994368",
-        "price": 55488
+        "price": 47188
       },
       {
         "color": "lg",
         "sku": "4994486",
-        "price": 56488
+        "price": 47988
       },
       {
         "color": "c",
         "sku": "4994366",
-        "price": 54488
+        "price": 46288
       }
     ]
   },
@@ -6348,22 +6348,22 @@
       {
         "color": "gb",
         "sku": "4994371",
-        "price": 53088
+        "price": 45088
       },
       {
         "color": "bn",
         "sku": "4994329",
-        "price": 51988
+        "price": 44188
       },
       {
         "color": "lg",
         "sku": "4994485",
-        "price": 53088
+        "price": 45088
       },
       {
         "color": "c",
         "sku": "4994322",
-        "price": 50988
+        "price": 43288
       }
     ]
   },
@@ -6420,22 +6420,22 @@
       {
         "color": "bn",
         "sku": "4994549",
-        "price": 29488
+        "price": 25088
       },
       {
         "color": "gb",
         "sku": "4994551",
-        "price": 30488
+        "price": 25888
       },
       {
         "color": "lg",
         "sku": "4994552",
-        "price": 30488
+        "price": 25888
       },
       {
         "color": "gm",
         "sku": "4994550",
-        "price": 30488
+        "price": 25888
       }
     ]
   },
@@ -6637,7 +6637,7 @@
       {
         "color": "ab-022",
         "sku": "4995003",
-        "price": 8088
+        "price": 4088
       },
       {
         "color": "be",
@@ -6697,7 +6697,7 @@
       {
         "color": "si",
         "sku": "4995009",
-        "price": 8088
+        "price": 4088
       }
     ]
   },
@@ -6946,32 +6946,32 @@
       {
         "color": "lg-gb",
         "sku": "4995053",
-        "price": 10188
+        "price": 6888
       },
       {
         "color": "gm",
         "sku": "4995080",
-        "price": 10188
+        "price": 6888
       },
       {
         "color": "lg",
         "sku": "4995075",
-        "price": 10188
+        "price": 6888
       },
       {
         "color": "bn",
         "sku": "4995076",
-        "price": 10188
+        "price": 6888
       },
       {
         "color": "c",
         "sku": "4995077",
-        "price": 10188
+        "price": 6888
       },
       {
         "color": "gb",
         "sku": "4995054",
-        "price": 10188
+        "price": 6888
       }
     ]
   },
@@ -6990,22 +6990,22 @@
       {
         "color": "lg",
         "sku": "4995094",
-        "price": 13088
+        "price": 9188
       },
       {
         "color": "gb",
         "sku": "4995093",
-        "price": 13088
+        "price": 9188
       },
       {
         "color": "bn",
         "sku": "4995092",
-        "price": 13088
+        "price": 9188
       },
       {
         "color": "c",
         "sku": "4995091",
-        "price": 13088
+        "price": 9188
       }
     ]
   },
@@ -7024,22 +7024,22 @@
       {
         "color": "lg",
         "sku": "4995097",
-        "price": 13688
+        "price": 9488
       },
       {
         "color": "gb",
         "sku": "4995090",
-        "price": 13088
+        "price": 9188
       },
       {
         "color": "bn",
         "sku": "4995089",
-        "price": 13088
+        "price": 9188
       },
       {
         "color": "c",
         "sku": "4995088",
-        "price": 13088
+        "price": 9188
       }
     ]
   },
@@ -7059,27 +7059,27 @@
       {
         "color": "gm",
         "sku": "4995086",
-        "price": 8188
+        "price": 4888
       },
       {
         "color": "lg",
         "sku": "4995085",
-        "price": 8188
+        "price": 4888
       },
       {
         "color": "gb",
         "sku": "4995079",
-        "price": 8188
+        "price": 4888
       },
       {
         "color": "bn",
         "sku": "4995098",
-        "price": 8188
+        "price": 4888
       },
       {
         "color": "c",
         "sku": "4995081",
-        "price": 8188
+        "price": 4888
       }
     ]
   },
@@ -7099,27 +7099,27 @@
       {
         "color": "gm",
         "sku": "4995106",
-        "price": 25888
+        "price": 20688
       },
       {
         "color": "lg",
         "sku": "4995100",
-        "price": 25888
+        "price": 20688
       },
       {
         "color": "gb",
         "sku": "4995101",
-        "price": 25888
+        "price": 20688
       },
       {
         "color": "bn",
         "sku": "4995099",
-        "price": 25888
+        "price": 20688
       },
       {
         "color": "c",
         "sku": "4995087",
-        "price": 25888
+        "price": 20688
       }
     ]
   },
@@ -7139,27 +7139,27 @@
       {
         "color": "gm",
         "sku": "4995108",
-        "price": 6988
+        "price": 4188
       },
       {
         "color": "lg",
         "sku": "4995107",
-        "price": 6988
+        "price": 4188
       },
       {
         "color": "gb",
         "sku": "4995103",
-        "price": 6988
+        "price": 4188
       },
       {
         "color": "bn",
         "sku": "4995102",
-        "price": 6988
+        "price": 4188
       },
       {
         "color": "c",
         "sku": "4995109",
-        "price": 6988
+        "price": 4188
       }
     ]
   },
@@ -8017,38 +8017,38 @@
   {
     "slug": "pure-drop-1-0",
     "name": "Pure Drop 1.0",
-    "sku": "",
+    "sku": "4998001",
     "category": "filters",
     "colors": [],
     "variations": [],
-    "price": 99880
+    "price": 104880
   },
   {
     "slug": "pure-drop-2-1-4s",
     "name": "Pure Drop 2.1.4S",
-    "sku": "",
+    "sku": "4998004",
     "category": "filters",
     "colors": [],
     "variations": [],
-    "price": 199880
+    "price": 209880
   },
   {
     "slug": "pure-drop-lite",
     "name": "Pure Drop Lite",
-    "sku": "",
+    "sku": "4998028",
     "category": "filters",
     "colors": [],
     "variations": [],
-    "price": 65880
+    "price": 68880
   },
   {
     "slug": "pure-drop-soft",
     "name": "Pure Drop Soft",
-    "sku": "",
+    "sku": "4998031",
     "category": "filters",
     "colors": [],
     "variations": [],
-    "price": 80880
+    "price": 84880
   },
   {
     "slug": "re-01",
@@ -9303,11 +9303,11 @@
   {
     "slug": "soft",
     "name": "Soft",
-    "sku": "",
+    "sku": "4998057",
     "category": "filters",
     "colors": [],
     "variations": [],
-    "price": 18880
+    "price": 19880
   },
   {
     "slug": "nabor-banok-dlya-sypuchih-produktov",
@@ -11812,11 +11812,11 @@
   {
     "slug": "v-complex-1",
     "name": "V-Complex 1",
-    "sku": "",
+    "sku": "4998013",
     "category": "filters",
     "colors": [],
     "variations": [],
-    "price": 15880
+    "price": 17880
   },
   {
     "slug": "wakayama",
