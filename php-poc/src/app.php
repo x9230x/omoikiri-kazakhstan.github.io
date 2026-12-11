@@ -366,7 +366,7 @@ function serve_static(string $path): void
     $modified = filemtime($file);
     $html = null;
     if ($extension === 'html' && $segments[0] === 'product') {
-        $html = preg_replace('#(assets/js/product-local\.js)(?:\?[^"\s<>]*)?#', '$1?v=20261129-az-sinks-only', (string) file_get_contents($file));
+        $html = preg_replace('#(assets/js/product-local\.js)(?:\?[^"\s<>]*)?#', '$1?v=20261211-prices', (string) file_get_contents($file));
         try { $html = apply_product_content($html, $segments[1] ?? ''); }
         catch (Throwable $error) { error_log('Product content unavailable: ' . $error->getMessage()); }
         $size = strlen($html);

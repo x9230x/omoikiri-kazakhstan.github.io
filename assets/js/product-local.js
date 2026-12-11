@@ -88,12 +88,14 @@
           updateVariationPriceDisplay();
         }
       } else {
-        const rub = Number(bySku[productSku()] || bySlug[productSlug()]?.default?.rub);
+        const single = bySlug[productSlug()]?.default;
+        const sku = productSku() || String(single?.sku || '');
+        const rub = Number(bySku[sku] || single?.rub);
         if (rub) {
           const price = roundKzt(rub);
           CURRENT_PRICE_OVERRIDES[productSlug()] = price;
           document.querySelectorAll('.card_actions .rrc, .summary .rrc, .summary .price').forEach((node) => {
-            const oldPrice = REGULAR_PRICE_KZT_OVERRIDES[productSku()];
+            const oldPrice = REGULAR_PRICE_KZT_OVERRIDES[sku];
             node.innerHTML = oldPrice > price
               ? salePriceHtml(formatKzt(oldPrice), formatKzt(price))
               : singlePriceHtml(formatKzt(price));
