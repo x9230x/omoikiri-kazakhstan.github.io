@@ -326,6 +326,50 @@
     'Срок гарантии зависит от материала и модели. Условия указаны в документах к товару.': 'Кепілдік мерзімі материал мен модельге байланысты. Шарттары тауар құжаттарында көрсетілген.',
     'Инструкции, схемы и сведения о гарантии доступны на страницах изделий.': 'Нұсқаулықтар, сызбалар және кепілдік туралы мәліметтер тауар беттерінде берілген.',
     'По вопросам установки и обслуживания обратитесь к нашему менеджеру.': 'Орнату және қызмет көрсету жөнінде менеджерімізге хабарласыңыз.',
+    'Разделы сервиса': 'Сервис бөлімдері',
+    'Гарантия и поддержка': 'Кепілдік және қолдау',
+    'Выберите категорию товара': 'Тауар санатын таңдаңыз',
+    'Категория товара': 'Тауар санаты',
+    'Мойки из нержавеющей стали': 'Тот баспайтын болат мойкалар',
+    'Мойки из ARTGRANIT и TETOGRANIT': 'ARTGRANIT және TETOGRANIT мойкалары',
+    'Мойки из ARTCERAMIC и NATCERAMIC': 'ARTCERAMIC және NATCERAMIC мойкалары',
+    'Аксессуары и OMOIKIRI Home': 'Аксессуарлар және OMOIKIRI Home',
+    'Сроки и условия гарантии зависят от модели и указаны в документах к изделию.': 'Кепілдік мерзімі мен шарттары үлгіге байланысты және өнім құжаттарында көрсетілген.',
+    'Гарантийные сроки по категориям приведены ниже. Условия для конкретной модели смотрите в документах к изделию.': 'Санаттар бойынша кепілдік мерзімдері төменде берілген. Нақты үлгінің шарттарын өнім құжаттарынан қараңыз.',
+    'На мойку из нержавеющей стали - 15 лет.': 'Тот баспайтын болат мойкаға - 15 жыл.',
+    'На PVD-покрытие мойки - 2 года.': 'Мойканың PVD жабынына - 2 жыл.',
+    'На комплектующие для мойки - 1 год.': 'Мойка жинақтауыштарына - 1 жыл.',
+    'На мойку из ARTGRANIT - 8 лет.': 'ARTGRANIT мойкасына - 8 жыл.',
+    'На мойку из TETOGRANIT - 15 лет.': 'TETOGRANIT мойкасына - 15 жыл.',
+    'На мойку из ARTCERAMIC - 20 лет.': 'ARTCERAMIC мойкасына - 20 жыл.',
+    'На мойку из NATCERAMIC - 20 лет.': 'NATCERAMIC мойкасына - 20 жыл.',
+    'На смеситель - 5 лет.': 'Араластырғышқа - 5 жыл.',
+    'На покрытие смесителя, включая PVD, - 2 года.': 'Араластырғыштың жабынына, оның ішінде PVD жабынына - 2 жыл.',
+    'На комплектующие для смесителя - 1 год.': 'Араластырғыш жинақтауыштарына - 1 жыл.',
+    'На покрытие смесителя Color Collection - 1 год.': 'Color Collection араластырғышының жабынына - 1 жыл.',
+    'На измельчители Nagare и Nagare Slim - 5 лет.': 'Nagare және Nagare Slim ұсақтағыштарына - 5 жыл.',
+    'На фильтры Pure Drop - 3 года.': 'Pure Drop сүзгілеріне - 3 жыл.',
+    'Для других моделей уточните срок по документам к изделию.': 'Басқа үлгілердің мерзімін өнім құжаттарынан нақтылаңыз.',
+    'На аксессуары - 3 года.': 'Аксессуарларға - 3 жыл.',
+    'На покрытие дозаторов и роллматов, включая PVD, - 2 года.': 'Дозаторлар мен роллматтардың жабынына, оның ішінде PVD жабынына - 2 жыл.',
+    'На покрытие дозаторов Color Collection и NA-04 - 1 год.': 'Color Collection және NA-04 дозаторларының жабынына - 1 жыл.',
+    'Для товаров OMOIKIRI Home уточните срок по документам к изделию.': 'OMOIKIRI Home тауарларының кепілдік мерзімін өнім құжаттарынан нақтылаңыз.',
+    'Срок и условия гарантии указаны в документах к вашей модели. Инструкцию и схему можно найти в карточке товара.': 'Кепілдік мерзімі мен шарттары үлгіңіздің құжаттарында көрсетілген. Нұсқаулық пен сызбаны тауар бетінен таба аласыз.',
+    'Гарантийные условия зависят от модели. Найдите артикул на странице товара и сверьте его с документами к изделию.': 'Кепілдік шарттары үлгіге байланысты. Тауар бетінен артикулды тауып, оны өнім құжаттарымен салыстырыңыз.',
+    'Правила ухода, инструкция и условия гарантии приведены в документах к конкретной модели. Если документов нет под рукой, обратитесь к менеджеру.': 'Күтім ережелері, нұсқаулық және кепілдік шарттары нақты үлгінің құжаттарында берілген. Құжаттар қолыңызда болмаса, менеджерге хабарласыңыз.',
+    'Схемы и инструкции доступны в карточках товаров. По вопросам установки, гарантии и обслуживания назовите менеджеру модель или артикул.': 'Сызбалар мен нұсқаулықтар тауар беттерінде бар. Орнату, кепілдік және қызмет көрсету туралы сұрақтарыңыз болса, менеджерге үлгіні немесе артикулды айтыңыз.',
+    'Перед установкой и обслуживанием сверьтесь с инструкцией к модели. Если нужна помощь, сообщите менеджеру артикул и опишите вопрос.': 'Орнату немесе қызмет көрсету алдында үлгінің нұсқаулығын қараңыз. Көмек керек болса, менеджерге артикулды айтып, сұрағыңызды түсіндіріңіз.',
+    'Условия гарантии и рекомендации по уходу смотрите в документах к товару. Менеджер поможет найти сведения по артикулу.': 'Кепілдік шарттары мен күтім жөніндегі кеңестер тауар құжаттарында берілген. Менеджер артикул бойынша қажетті ақпаратты табуға көмектеседі.',
+    'ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ': 'ЖИІ ҚОЙЫЛАТЫН СҰРАҚТАР',
+    'Где посмотреть срок гарантии?': 'Кепілдік мерзімін қайдан көруге болады?',
+    'Срок и условия гарантии указаны в документах к конкретной модели. Если вы не можете их найти, сообщите менеджеру артикул товара.': 'Кепілдік мерзімі мен шарттары нақты үлгінің құжаттарында көрсетілген. Оларды таба алмасаңыз, менеджерге тауар артикулын айтыңыз.',
+    'Где найти схему и инструкцию?': 'Сызба мен нұсқаулықты қайдан табуға болады?',
+    'Проверьте карточку товара на сайте. Если нужного файла нет, свяжитесь с менеджером и назовите модель или артикул.': 'Сайттағы тауар бетін қараңыз. Қажетті файл болмаса, менеджерге үлгіні немесе артикулды айтып хабарласыңыз.',
+    'Как обратиться по сервисному вопросу?': 'Сервис мәселесі бойынша қалай хабарласуға болады?',
+    'Позвоните по номеру 8 (707) 783-28-88. Сообщите модель или артикул и опишите ситуацию; менеджер подскажет дальнейшие действия.': '8 (707) 783-28-88 нөміріне қоңырау шалыңыз. Үлгіні немесе артикулды айтып, мәселені сипаттаңыз; менеджер келесі қадамдарды түсіндіреді.',
+    'Что делать, если обнаружен брак?': 'Ақау анықталса, не істеу керек?',
+    'Свяжитесь с нами по номеру 8 (707) 783-28-88 или напишите на omoikiri2021@gmail.com. Назовите модель или артикул, опишите проблему и приложите фотографии. После проверки, если заводской брак подтверждён и случай подпадает под гарантию, мы заменим товар на новый.': '8 (707) 783-28-88 нөміріне қоңырау шалыңыз немесе omoikiri2021@gmail.com мекенжайына жазыңыз. Үлгіні немесе артикулды көрсетіп, мәселені сипаттаңыз және фотосуреттерді тіркеңіз. Тексеру нәтижесінде өндірістік ақау расталып, жағдай кепілдікке жатса, тауарды жаңасына ауыстырамыз.',
+    'Поможем найти документы к товару и уточнить порядок обращения.': 'Тауар құжаттарын табуға және хабарласу тәртібін нақтылауға көмектесеміз.',
     'Свяжитесь с нами для подбора мойки, смесителя, фильтра или аксессуаров OMOIKIRI. Цены на сайте указаны в тенге.': 'OMOIKIRI мойкасын, араластырғышын, сүзгісін немесе аксессуарын таңдауға көмектесеміз. Сайттағы бағалар теңгемен көрсетілген.',
     'Если вы уже собрали корзину или избранное, менеджер сможет быстрее проверить позиции и наличие.': 'Себетті немесе таңдаулылар тізімін жинасаңыз, менеджер тауарларды жылдамырақ тексере алады.',
     'Товары OMOIKIRI можно посмотреть и заказать в наших точках в Астане, Алматы и Караганде. Цены на сайте указаны в тенге, наличие и комплектацию менеджер уточнит перед заказом.': 'OMOIKIRI тауарларын Астана, Алматы және Қарағандыдағы дүкендерімізден көріп, тапсырыс бере аласыз. Бағалар теңгемен көрсетілген, тауардың бар-жоғын және жинақтамасын менеджер нақтылайды.',
@@ -961,7 +1005,7 @@
       .menu a,
       #menu-top_menu a,
       #menu-top_menu-1 a {
-        letter-spacing: .075em !important;
+        letter-spacing: 0 !important;
       }
 
       .top_nav a,
@@ -973,9 +1017,48 @@
 
       .top_nav > span > a[href^="tel:"],
       .top_nav a[href^="tel:87077832888"] {
-        font-family: "GothamProBold", "GothamProMedium", Arial, Helvetica, sans-serif !important;
-        font-weight: 700 !important;
+        font-family: "GothamProMedium", Arial, Helvetica, sans-serif !important;
+        font-weight: 400 !important;
         letter-spacing: 0 !important;
+      }
+
+      main > .mob_cont {
+        margin: 0 !important;
+      }
+      main > .mob_sub:has(a[href^="tel:"]) {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 96px !important;
+        padding: 24px 0 !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+      }
+      .mob_line:has(a[href^="tel:"]) {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+      }
+      .mob_line:has(a[href^="tel:"]) > img {
+        width: 18px !important;
+        height: 18px !important;
+        object-fit: contain !important;
+        flex: 0 0 18px !important;
+        margin: 0 !important;
+        position: static !important;
+        transform: none !important;
+      }
+      .mob_line:has(a[href^="tel:"]) > p {
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 24px !important;
+      }
+      .mob_line a[href^="tel:"] {
+        display: inline-flex !important;
+        align-items: center !important;
+        min-height: 24px !important;
+        line-height: 24px !important;
+        white-space: nowrap !important;
       }
 
       @media (min-width: 781px) {
@@ -989,7 +1072,7 @@
 
         #menu-top_menu.menu,
         #menu-top_menu-1.menu {
-          top: 67px !important;
+          top: 66px !important;
           width: 100% !important;
           min-height: 48px !important;
           padding: 15px 18px !important;
@@ -997,6 +1080,16 @@
           align-items: center !important;
           justify-content: center !important;
           gap: clamp(8px, 1vw, 22px) !important;
+        }
+      }
+
+      @media (min-width: 1601px) {
+        #menu-top_menu.menu {
+          gap: 30px !important;
+        }
+        html body #menu-top_menu.menu a {
+          font-size: 15px !important;
+          letter-spacing: 1.125px !important;
         }
       }
 
@@ -1016,8 +1109,8 @@
 
       #menu-top_menu a,
       #menu-top_menu-1 a {
-        font-size: 15px !important;
-        line-height: 1.15 !important;
+        font-size: 14px !important;
+        line-height: normal !important;
       }
 
       body:not(.dealer-info-page) .mob_menu .menu-top_menu-container {
@@ -1097,9 +1190,9 @@
 
       #search {
         display: inline-block !important;
-        flex: 0 0 30px;
-        width: 29px !important;
-        height: 29px !important;
+        flex: 0 0 28px;
+        width: 28px !important;
+        height: 28px !important;
         background: #222 !important;
         transform: translateY(0) !important;
         vertical-align: middle !important;
@@ -1108,7 +1201,7 @@
       }
 
       #search:hover {
-        background: #c9001a !important;
+        background: #ff5a00 !important;
       }
 
       .side_menu,
@@ -1120,12 +1213,12 @@
         position: fixed !important;
         z-index: 100000 !important;
         right: 177px !important;
-        top: 14px !important;
+        top: 16px !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        width: 38px !important;
-        height: 38px !important;
+        width: 34px !important;
+        height: 34px !important;
         padding: 0 !important;
         border: 0 !important;
         border-radius: 0 !important;
@@ -1223,10 +1316,12 @@
       .favorites-link::before {
         content: "" !important;
         display: block !important;
-        width: 28px !important;
-        height: 28px !important;
+        width: 34px !important;
+        height: 34px !important;
         background: url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M14 24.2C10.2 20.7 5 16.5 5 10.9C5 7.9 7.25 5.75 10.05 5.75C11.75 5.75 13.15 6.55 14 7.9C14.85 6.55 16.25 5.75 17.95 5.75C20.75 5.75 23 7.9 23 10.9C23 16.5 17.8 20.7 14 24.2Z' fill='none' stroke='%23111' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 28px 28px no-repeat !important;
         pointer-events: none !important;
+        background-size: 34px 34px !important;
+        transform: none !important;
       }
 
       #favorites-count,
@@ -1557,6 +1652,366 @@
         font-size: 14px;
       }
 
+      .dealer-search-results {
+        min-height: calc(100vh - 150px);
+        padding: 112px 0 70px;
+        background: #fff;
+        box-sizing: border-box;
+      }
+
+      .dealer-search-filter-toggle {
+        display: none;
+      }
+
+      .dealer-search-filters {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(210px, 1fr);
+        gap: 28px;
+        min-height: 298.6px;
+        padding: 25px clamp(24px, calc(7.8125vw - 50px), 100px) 20px;
+        border-bottom: 1px solid #e6e6e6;
+        box-sizing: border-box;
+      }
+
+      .dealer-search-filters.sink-filters {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(210px, 1fr);
+      }
+
+      .dealer-search-filters.generic-filters {
+        grid-template-columns: repeat(var(--facet-count, 2), minmax(180px, 280px));
+        justify-content: start;
+        min-height: 180px;
+      }
+
+      .dealer-search-filters.sink-filters .dealer-search-facet:first-child .dealer-search-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 12px;
+      }
+
+      .dealer-search-filters.sink-filters .dealer-search-facet:nth-child(2) .dealer-search-options {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 5px;
+      }
+
+      .dealer-search-filters.sink-filters .dealer-search-facet:nth-child(3) .dealer-search-options {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 5px;
+      }
+
+      .dealer-search-filters.sink-filters .dealer-search-facet-price .dealer-search-facet-title {
+        display: none;
+      }
+
+      .dealer-search-facet-title {
+        margin: 0 0 15px;
+        font: 400 18px/39.6px "GothamProMedium", Arial, Helvetica, sans-serif;
+        font-synthesis: none;
+        text-transform: lowercase;
+      }
+
+      .dealer-search-facet-title::after {
+        content: "";
+        display: inline-block;
+        width: 28px;
+        height: 28px;
+        background: url("${ROOT}assets/remote/omoikiri.ru/wp-content/themes/twentynineteen/img/plus.svg") center / contain no-repeat;
+        vertical-align: middle;
+      }
+
+      .dealer-search-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+      }
+
+      .dealer-search-option {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 24px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #111;
+        cursor: pointer;
+        font: 400 14px/1.3 "GothamProRegular", Arial, sans-serif;
+        text-align: left;
+      }
+
+      .dealer-search-option::before {
+        content: "";
+        display: block;
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+        border: 1px solid #888;
+        box-sizing: border-box;
+      }
+
+      .dealer-search-option[aria-pressed="true"]::before {
+        background: #111;
+        box-shadow: inset 0 0 0 3px #fff;
+      }
+
+      .dealer-search-colors {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .dealer-search-color {
+        width: 26px;
+        height: 26px;
+        padding: 2px;
+        border: 1px solid #fff;
+        border-radius: 50%;
+        background: var(--swatch, #ddd);
+        cursor: pointer;
+      }
+
+      .dealer-search-color.has-image { background: #fff; }
+      .dealer-search-color img { display: block; width: 20px; height: 20px; border-radius: 50%; }
+
+      .dealer-search-color[aria-pressed="true"] {
+        outline: 2px solid #111;
+        outline-offset: 2px;
+      }
+
+      .dealer-search-shapes { display: grid; gap: 8px; }
+      .dealer-search-shape {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0;
+        border: 0;
+        background: none;
+        font: 400 12px/1.2 "GothamProRegular", Arial, sans-serif;
+        text-align: left;
+        cursor: pointer;
+      }
+      .dealer-search-shape img { width: 32px; height: 26px; object-fit: contain; }
+      .dealer-search-shape[aria-pressed="true"] { color: #e95800; }
+
+      .dealer-search-price-values {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font: 600 13px/1.333 "GothamProRegular", Arial, sans-serif;
+      }
+
+      .dealer-search-facet-price .dealer-search-options { display: block; width: 100%; }
+
+      .dealer-search-price-slider { position: relative; width: 100%; height: 28px; margin-top: 16px; cursor: pointer; touch-action: none; }
+      .dealer-search-price-slider::before { content: ""; position: absolute; top: 13px; left: 0; right: 0; height: 2px; background: #aaa; }
+      .dealer-search-price-slider::after { content: ""; position: absolute; top: 13px; left: var(--low, 0%); right: calc(100% - var(--high, 100%)); height: 2px; background: #111; }
+      .dealer-search-price-handle { position: absolute; top: 14px; width: 14px; height: 14px; padding: 0; border: 0; border-radius: 50%; background: #111; transform: translate(-50%, -50%); cursor: ew-resize; z-index: 1; }
+      .dealer-search-price-handle[data-price-bound="minPrice"] { left: var(--low, 0%); }
+      .dealer-search-price-handle[data-price-bound="maxPrice"] { left: var(--high, 100%); }
+      .dealer-search-price-handle:focus-visible { outline: 2px solid #111; outline-offset: 3px; z-index: 2; }
+
+      .dealer-search-results-count {
+        padding: 18px clamp(24px, 5vw, 100px);
+        font: 400 13px/1.4 "GothamProRegular", Arial, sans-serif;
+      }
+
+      .dealer-search-results.has-results .dealer-search-results-count { display: none; }
+      .dealer-search-results.has-results.no-matches .dealer-search-results-count { display: block; }
+
+      .dealer-search-results-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .dealer-search-result-card {
+        position: relative;
+        display: block;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        border-right: 1px solid #e8e8e8;
+        border-bottom: 1px solid #e8e8e8;
+        margin: 0;
+        color: #111;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      .dealer-search-result-card:focus-within {
+        outline: 2px solid #111;
+        outline-offset: -2px;
+        z-index: 1;
+      }
+
+      .dealer-search-result-link {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .dealer-search-result-card .dealer-search-result-image img {
+        display: block;
+        width: min(300px, 100%);
+        height: 300px;
+        margin: 0 auto;
+        padding: 25px;
+        box-sizing: border-box;
+        object-fit: contain;
+      }
+
+      .dealer-search-result-image {
+        display: block;
+        width: 100%;
+      }
+
+      .dealer-search-result-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 5px 10px;
+        border-radius: 10px;
+        background: #000;
+        color: #fff;
+        font: 700 10px/12px "GothamProRegular", Arial, sans-serif;
+        letter-spacing: .5px;
+        text-transform: uppercase;
+      }
+
+      .dealer-search-result-favorite {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 2;
+        width: 36px;
+        height: 36px;
+        padding: 6px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .dealer-search-result-favorite img {
+        width: 100%;
+        height: 100%;
+      }
+
+      .dealer-search-result-favorite[aria-pressed="true"] {
+        filter: brightness(0) saturate(100%) invert(43%) sepia(92%) saturate(3400%) hue-rotate(357deg);
+      }
+
+      .dealer-search-result-card-title {
+        display: block;
+        margin: 0 0 25px;
+        font: 500 20px/1.1 "GothamProLight", Arial, Helvetica, sans-serif;
+        text-transform: uppercase;
+        overflow-wrap: anywhere;
+      }
+
+      .dealer-search-result-card-meta {
+        display: block;
+        margin-top: 10px;
+        color: #333;
+        font: 400 13px/1.3 "GothamProRegular", Arial, Helvetica, sans-serif;
+      }
+
+      .dealer-search-result-price {
+        display: none;
+        margin-top: 8px;
+        font: 700 14px/1.3 "GothamProBold", Arial, sans-serif;
+      }
+
+      html[lang="kk"] .dealer-search-results .dealer-search-ru,
+      html:not([lang="kk"]) .dealer-search-results .dealer-search-kz {
+        display: none;
+      }
+
+      @media (max-width: 1859px) {
+        .dealer-search-results-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      }
+
+      @media (min-width: 1280px) and (max-width: 1500px) {
+        .dealer-search-results { padding-top: 68px; }
+        .dealer-search-filters { min-height: 290px; }
+      }
+
+      @media (min-width: 1501px) and (max-width: 1700px) {
+        .dealer-search-results { padding-top: 114px; }
+        .dealer-search-filters { min-height: 290px; }
+      }
+
+      @media (max-width: 1279px) {
+        .dealer-search-results { padding-top: 67px; }
+        .dealer-search-filters { display: none; }
+        .dealer-search-filter-toggle {
+          display: block;
+          position: absolute;
+          top: 67px;
+          left: 50%;
+          z-index: 4;
+          min-width: 136px;
+          min-height: 48px;
+          padding: 0 20px;
+          border: 0;
+          background: #fff;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+          transform: translateX(-50%);
+          text-align: center;
+          text-transform: lowercase;
+          font: 400 16px "GothamProRegular", Arial, sans-serif;
+        }
+        .dealer-search-filter-toggle::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 0 3px 12px; border-right: 1px solid; border-bottom: 1px solid; transform: rotate(45deg); }
+        .dealer-search-results.filters-open .dealer-search-filters { display: grid; position: absolute; top: 115px; left: 0; right: 0; z-index: 4; background: #fff; box-shadow: 0 12px 20px rgba(0, 0, 0, .12); }
+      }
+
+      @media (max-width: 1100px) {
+        .dealer-search-results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 999px) {
+        .dealer-search-results { padding-top: 56px; }
+        .dealer-search-filter-toggle { top: 56px; }
+        .dealer-search-results.filters-open .dealer-search-filters { top: 104px; }
+      }
+
+      @media (min-width: 1400px) {
+        .dealer-search-result-card-title { font-size: 24px; }
+      }
+
+      @media (max-width: 699px) {
+        .dealer-search-results { padding: 56px 0 40px; }
+        .dealer-search-filters.sink-filters .dealer-search-facet:first-child .dealer-search-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .dealer-search-filter-toggle {
+          display: block;
+          position: absolute;
+          top: 56px;
+          left: calc(50% - 45px);
+          z-index: 4;
+          width: 136px;
+          min-height: 48px;
+          padding: 0 20px;
+          border: 0;
+          background: #fff;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+          transform: translateX(-50%);
+          text-align: center;
+          text-transform: lowercase;
+          font: 400 16px "GothamProRegular", Arial, sans-serif;
+        }
+        .dealer-search-filter-toggle::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 0 3px 12px; border-right: 1px solid; border-bottom: 1px solid; transform: rotate(45deg); }
+        .dealer-search-page .dealer-lang-switch { position: absolute !important; top: 56px !important; right: calc(50% - 119px) !important; left: auto !important; height: 48px !important; }
+        .dealer-search-filters, .dealer-search-filters.sink-filters { display: none; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 20px 16px; gap: 22px; }
+        .dealer-search-filters.generic-filters { min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .dealer-search-results.filters-open .dealer-search-filters { display: grid; position: absolute; top: 104px; left: 0; right: 0; z-index: 4; background: #fff; box-shadow: 0 12px 20px rgba(0, 0, 0, .12); }
+        .dealer-search-facet-title { font-size: 15px; }
+        .dealer-search-facet-price { grid-column: 1 / -1; }
+        .dealer-search-results-count { padding: 14px 16px; }
+        .dealer-search-results-grid { grid-template-columns: minmax(0, 1fr); }
+        .dealer-search-result-card .dealer-search-result-image img { height: 300px; }
+        .dealer-search-result-card-title { font-size: 20px; }
+      }
+
       body.dealer-info-page .search_line {
         position: fixed !important;
         top: 0 !important;
@@ -1700,10 +2155,8 @@
     document.head.appendChild(mobileStyles);
   }
 
-  // Gotham lacks Kazakh glyphs. Use one complete font for both languages so
-  // switching RU/KZ does not mix letter shapes or change the page typography.
-  function setSiteFontFaces() {
-    const id = 'dealer-site-font-faces';
+  function setKazakhFontFaces() {
+    const id = 'dealer-kz-font-faces';
     if (document.getElementById(id)) return;
 
     const fonts = [
@@ -1788,7 +2241,7 @@
 
   function restoreRu() {
     document.documentElement.lang = 'ru';
-    setSiteFontFaces();
+    setKazakhFontFaces();
     elementStore.forEach((html, el) => {
       if (el && el.isConnected) el.innerHTML = html;
     });
@@ -1819,7 +2272,7 @@
   }
 
   function applyKz(showNote) {
-    setSiteFontFaces();
+    setKazakhFontFaces();
     selectorHtml.forEach(([selector, html]) => setHtml(selector, html));
     replaceExactText();
     document.documentElement.lang = 'kk';
@@ -1910,7 +2363,8 @@
       const skus = [item.sku].concat(item.skus || [])
         .map((sku) => String(sku || '').trim())
         .filter((sku) => sku && !discontinuedSkus.has(sku));
-      return skus.length ? { ...item, sku: skus[0], skus: skus.slice(1) } : null;
+      if (!skus.length && (item.sku || (item.skus || []).length)) return null;
+      return { ...item, sku: skus[0] || '', skus: skus.slice(1) };
     }).filter(Boolean);
 
     if (searchIndexPromise) return searchIndexPromise;
@@ -1959,9 +2413,18 @@
     return box;
   }
 
-  function searchMatches(index, query) {
+  function searchMatches(index, query, limit = 24) {
     const q = normalizeSearch(query);
-    if (q.length < 2) return [];
+    if (!q || (q.length < 2 && !/^\d$/.test(q))) return [];
+    const categoryAliases = {
+      'Мойки': ['мойка'],
+      'Смесители': ['смеситель', 'кран'],
+      'Раковины для ванной': ['раковина', 'умывальник'],
+      'Измельчители': ['измельчитель', 'диспоузер'],
+      'Фильтры': ['фильтр'],
+      'Дозаторы': ['дозатор'],
+      'Аксессуары': ['аксессуар']
+    };
 
     return index
       .map((item) => {
@@ -1975,18 +2438,460 @@
         else if (sku.startsWith(q) || skus.some((value) => value.startsWith(q))) score = 2;
         else if (title.includes(q)) score = 3;
         else if (sku.includes(q) || skus.some((value) => value.includes(q))) score = 4;
-        else if (category.includes(q)) score = 5;
+        else if (category.includes(q) || (categoryAliases[item.category] || []).some((alias) => alias.includes(q))) score = 5;
         return { item, score };
       })
       .filter((entry) => entry.score < 99)
       .sort((a, b) => a.score - b.score || a.item.title.localeCompare(b.item.title, 'ru', { sensitivity: 'base', numeric: true }))
-      .slice(0, 24)
+      .slice(0, limit)
       .map((entry) => entry.item);
+  }
+
+  const searchSwatches = {
+    az: '#67bfc0', ib: '#354c70', rg: '#27704e', sl: '#f3df00', to: '#b64a54',
+    gb: 'linear-gradient(90deg,#161616,#666,#171717)', bn: 'linear-gradient(90deg,#333,#c5c5c5,#555)',
+    lg: 'linear-gradient(90deg,#947423,#e7d977,#a88b3c)', c: 'linear-gradient(90deg,#555,#e9e9e9,#777)',
+    bl: '#161616', wh: '#f5f5f2', in: 'linear-gradient(90deg,#888,#eee,#888)',
+    gm: 'linear-gradient(90deg,#565656,#b5b5b5,#555)'
+  };
+  const takiSwatchImages = {
+    gm: '008.jpg', lg: '004.jpg', in: '001.jpg', gb: '26.jpg'
+  };
+
+  function searchLabel(ru, kz) {
+    const fragment = document.createDocumentFragment();
+    for (const [name, value] of [['dealer-search-ru', ru], ['dealer-search-kz', kz]]) {
+      const span = document.createElement('span');
+      span.className = name;
+      span.textContent = value;
+      fragment.appendChild(span);
+    }
+    return fragment;
+  }
+
+  function searchPrice(rub) {
+    return Math.ceil((rub * 6.1 - 880) / 1000) * 1000 + 880;
+  }
+
+  function searchPriceText(value) {
+    return new Intl.NumberFormat('ru-KZ').format(value) + ' ₸';
+  }
+
+  function renderSearchResults() {
+    const query = new URLSearchParams(window.location.search).get('s')?.trim();
+    if (!query || !['/', '/index.html'].includes(window.location.pathname)) return;
+
+    document.documentElement.classList.add('dealer-search-page');
+    document.title = query + ' - OMOIKIRI KZ';
+    document.querySelector('.dgwt-wcas-search-input')?.setAttribute('value', query);
+    document.querySelector('link[rel="canonical"]')?.remove();
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex, follow';
+    document.head.appendChild(robots);
+
+    const main = document.createElement('main');
+    main.className = 'dealer-search-results';
+    const filterToggle = document.createElement('button');
+    filterToggle.type = 'button';
+    filterToggle.className = 'dealer-search-filter-toggle';
+    filterToggle.setAttribute('aria-expanded', 'false');
+    filterToggle.append(searchLabel('Фильтры', 'Сүзгілер'));
+    filterToggle.addEventListener('click', () => {
+      const open = main.classList.toggle('filters-open');
+      filterToggle.setAttribute('aria-expanded', String(open));
+    });
+    const filters = document.createElement('div');
+    filters.className = 'dealer-search-filters';
+    const count = document.createElement('p');
+    count.className = 'dealer-search-results-count';
+    const grid = document.createElement('div');
+    grid.className = 'dealer-search-results-grid';
+    main.append(filterToggle, filters, count, grid);
+    document.querySelector('.menu')?.after(main);
+
+    const optionalJson = (path, fallback) => fetch(ROOT + path)
+      .then((response) => response.ok ? response.json() : fallback)
+      .catch(() => fallback);
+
+    const ruSearchFiles = {
+      taki: 'search-ru-taki.json',
+      yamakawa: 'search-ru-yamakawa.json'
+    };
+    const ruSearchFile = ruSearchFiles[normalizeSearch(query)];
+    Promise.all([
+      loadSearchIndex(),
+      optionalJson('assets/data/admin-full-catalog.json', []),
+      optionalJson('assets/data/search-facets.json?v=20261026-flexhose', {}),
+      optionalJson('api/prices', { bySlug: {} }),
+      optionalJson('assets/data/search-color-swatches.json', {}),
+      ruSearchFile ? optionalJson('assets/data/' + ruSearchFile, []) : Promise.resolve([])
+    ]).then(([index, catalog, facets, prices, swatchImages, ruResults]) => {
+      const bySlug = new Map(catalog.map((item) => [item.slug, item]));
+      const categoryNames = {
+        sinks: 'Мойки', taps: 'Смесители', bathsinks: 'Раковины для ванной',
+        disposers: 'Измельчители', filters: 'Фильтры', dispenser: 'Дозаторы',
+        acs: 'Аксессуары', 'omoikiri-home': 'OMOIKIRI Home'
+      };
+      const searchable = index.map((item) => ({ ...item,
+        category: categoryNames[bySlug.get(item.slug)?.category] || item.category }));
+      const items = searchMatches(searchable, query, Infinity);
+      if (!items.length) {
+        count.append(searchLabel('Ничего не найдено', 'Ештеңе табылмады'));
+        return;
+      }
+
+      const ruResultBySlug = new Map(ruResults.map((entry, position) => [entry.slug, { ...entry, position }]));
+      if (ruResults.length) items.sort((a, b) =>
+        (ruResultBySlug.get(a.slug)?.position ?? Infinity) - (ruResultBySlug.get(b.slug)?.position ?? Infinity));
+      const products = items.map((item) => {
+        const catalogItem = bySlug.get(item.slug) || {};
+        const detail = facets[item.slug] || {};
+        const live = prices.bySlug?.[item.slug] || {};
+        const variants = (catalogItem.variations || []).map((variant) => {
+          const current = live[variant.color] || {};
+          const preferred = ruResultBySlug.get(item.slug);
+          const ruImage = preferred?.color === variant.color && preferred.image ?
+            ROOT + 'assets/remote/omoikiri.ru/wp-content/uploads/' + preferred.image : '';
+          return { ...variant, image: ruImage || detail.variants?.[variant.color]?.image || item.image,
+            price: searchPrice(Number(current.rub || variant.price)),
+            sale: Number(current.regular || 0) > Number(current.rub || 0) };
+        });
+        if (!variants.length) {
+          const rub = Number(live.default?.rub || catalogItem.price || 0);
+          variants.push({ sku: item.sku, color: '', image: item.image,
+            price: rub ? searchPrice(rub) : 0, sale: false });
+        }
+        return { item, detail, variants, material: detail.material || '' };
+      });
+      const categoryCounts = new Map();
+      for (const { item } of products) {
+        categoryCounts.set(item.category, (categoryCounts.get(item.category) || 0) + 1);
+      }
+      const dominantCategory = [...categoryCounts].find(([, total]) => total > products.length / 2)?.[0];
+      const faucetOnly = dominantCategory === 'Смесители';
+      const sinkOnly = dominantCategory === 'Мойки';
+      main.classList.add('has-results');
+      if (sinkOnly) filters.classList.add('sink-filters');
+      else if (!faucetOnly) filters.classList.add('generic-filters');
+      const allPrices = products.flatMap(({ variants }) => variants.map((variant) => variant.price).filter(Boolean));
+      const minPrice = Math.min(...allPrices);
+      const maxPrice = Math.max(...allPrices);
+      const state = { category: '', filter: '', pullout: '', flexhose: '', material: '', color: '',
+        bowlSize: '', mount: '', shape: '',
+        minPrice, maxPrice };
+
+      const group = (ru, kz, extraClass = '') => {
+        const section = document.createElement('section');
+        section.className = 'dealer-search-facet ' + extraClass;
+        const heading = document.createElement('h2');
+        heading.className = 'dealer-search-facet-title';
+        heading.append(searchLabel(ru, kz));
+        const options = document.createElement('div');
+        options.className = 'dealer-search-options';
+        section.append(heading, options);
+        filters.appendChild(section);
+        return options;
+      };
+
+      const addOptions = (target, key, options) => {
+        for (const [value, ru, kz] of options) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'dealer-search-option';
+          button.dataset.facet = key;
+          button.dataset.value = value;
+          button.setAttribute('aria-pressed', 'false');
+          button.append(searchLabel(ru, kz));
+          target.appendChild(button);
+        }
+      };
+
+      if (faucetOnly) {
+        addOptions(group('Под фильтр', 'Сүзгіге қосылу'), 'filter',
+          [['true', 'да', 'иә'], ['false', 'нет', 'жоқ']]);
+        if (products.some(({ detail }) => detail.pullout === true)) {
+          addOptions(group('Вытяжной шланг', 'Тартылатын шланг'), 'pullout',
+            [['true', 'да', 'иә'], ['false', 'нет', 'жоқ']]);
+        }
+        if (products.some(({ detail }) => detail.flexhose === true)) {
+          addOptions(group('Гибкий шланг', 'Иілгіш шланг'), 'flexhose',
+            [['true', 'да', 'иә'], ['false', 'нет', 'жоқ']]);
+        }
+        const materials = [...new Set(products.map((product) => product.material).filter(Boolean))];
+        addOptions(group('Материал', 'Материал'), 'material', materials.map((value) => [value, value, value]));
+      } else if (sinkOnly) {
+        const unique = (key) => [...new Set(products.flatMap(({ detail }) => detail[key] || []))];
+        const bowls = ['30', '40', '45', '50', '60', '80', '90', '100', '120'];
+        addOptions(group('Тумба', 'Шкаф өлшемі'), 'bowlSize', bowls.map((size) => [size, size + ' см', size + ' см']));
+        const mountNames = {
+          f: ['врезная', 'кірістірме'], u: ['подстольная', 'астынан орнату'],
+          i: ['вровень', 'бір деңгейде'], ul: ['под ламинат', 'ламинат астына'],
+          fr: ['фронтальный', 'алдыңғы'], int: ['интегрированная', 'біріктірілген'],
+          t: ['накладная', 'үстінен орнату']
+        };
+        addOptions(group('Монтаж', 'Орнату'), 'mount', ['f', 'u', 'i', 'ul', 'fr', 'int'].map((value) =>
+          [value, ...(mountNames[value] || [value, value])]));
+        const materialNames = {
+          artgranit: 'Artgranit', artceramic: 'Artceramic', natceramic: 'Natceramic',
+          tetogranit: 'Tetogranit', steel: 'Нержавеющая сталь'
+        };
+        addOptions(group('Материал', 'Материал'), 'material', ['artgranit', 'artceramic', 'natceramic', 'tetogranit', 'steel'].map((value) =>
+          [value, materialNames[value] || value, value === 'steel' ? 'Тот баспайтын болат' : materialNames[value] || value]));
+        const shapeNames = {
+          rect: ['одночашевая', 'бір ыдысты', 'quad.svg'],
+          rectw: ['с крылом', 'қанатты', 'quad_wing.svg'],
+          twobowl: ['с фруктовницей', 'жеміс ыдысымен', '1andhalf.svg'],
+          twobigbowl: ['двухчашевая', 'екі ыдысты', 'two-1.svg'],
+          round: ['круглая', 'дөңгелек', 'round.svg'],
+          oval: ['овальная с крылом', 'қанатты сопақ', 'round_wing.svg'],
+          angle: ['угловая', 'бұрыштық', 'angle.svg']
+        };
+        const shapeTarget = group('Форма', 'Пішін');
+        shapeTarget.className = 'dealer-search-shapes';
+        unique('shapes').forEach((value) => {
+          const [ru, kz, icon] = shapeNames[value] || [value, value, 'quad.svg'];
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'dealer-search-shape';
+          button.dataset.facet = 'shape';
+          button.dataset.value = value;
+          button.setAttribute('aria-pressed', 'false');
+          const image = document.createElement('img');
+          image.src = ROOT + 'assets/remote/omoikiri.ru/wp-content/uploads/2024/06/' + icon;
+          image.alt = '';
+          button.append(image, searchLabel(ru, kz));
+          shapeTarget.appendChild(button);
+        });
+      } else {
+        const categories = [...new Set(products.map(({ item }) => item.category).filter(Boolean))];
+        if (categories.length > 1) {
+          addOptions(group('Категория', 'Санат'), 'category',
+            categories.map((value) => [value, value, exactMap[value] || value]));
+        }
+      }
+
+      const colors = [...new Set(products.flatMap(({ variants }) => variants.map((variant) => variant.color).filter(Boolean)))];
+      if (faucetOnly || sinkOnly || colors.length > 1) {
+        if (normalizeSearch(query) === 'taki') {
+          colors.sort((a, b) => Object.keys(takiSwatchImages).indexOf(a) - Object.keys(takiSwatchImages).indexOf(b));
+        } else if (normalizeSearch(query) === 'yamakawa') {
+          const ruColorOrder = ['gr', 'bl', 'az', 'cn', 'wg', 'wh', 'gb', 'wd', 'mo', 'pl'];
+          colors.sort((a, b) => ruColorOrder.indexOf(a) - ruColorOrder.indexOf(b));
+        }
+        if (!faucetOnly && !sinkOnly) {
+          const colorNames = {
+            az: 'азур', be: 'бежевый', bl: 'черный', cc: 'кофе', ch: 'шоколад',
+            cn: 'карбон', dc: 'темный шоколад', es: 'эверест', ev: 'эверест',
+            gb: 'графит', gm: 'вороненая сталь', gr: 'серый', ib: 'индиго',
+            in: 'нержавеющая сталь', lg: 'светлое золото', mo: 'мокка',
+            ol: 'олива', pa: 'пастила', pe: 'жемчуг', pl: 'платина',
+            rg: 'розовое золото', sa: 'сахара', sb: 'серо-бежевый',
+            sl: 'сицилийский лимон', wh: 'белый', wg: 'белое золото', wd: 'дерево'
+          };
+          addOptions(group('Цвет', 'Түс'), 'color', colors.map((color) =>
+            [color, colorNames[color] || color.toUpperCase(), colorNames[color] || color.toUpperCase()]));
+        } else {
+        const target = group('Цвет', 'Түс');
+        target.className = 'dealer-search-colors';
+        colors.forEach((color) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'dealer-search-color';
+          button.dataset.facet = 'color';
+          button.dataset.value = color;
+          button.title = color.toUpperCase();
+          button.setAttribute('aria-label', color.toUpperCase());
+          button.setAttribute('aria-pressed', 'false');
+          button.style.setProperty('--swatch', searchSwatches[color] || '#bbb');
+          const swatchImage = normalizeSearch(query) === 'taki' ? takiSwatchImages[color] : swatchImages[color];
+          if (swatchImage) {
+            const image = document.createElement('img');
+            image.src = ROOT + 'assets/remote/omoikiri.ru/product/c/' + swatchImage;
+            image.alt = '';
+            button.classList.add('has-image');
+            button.appendChild(image);
+          }
+          target.appendChild(button);
+        });
+        }
+      }
+
+      const priceOptions = group('Цена', 'Баға', 'dealer-search-facet-price');
+      const priceValues = document.createElement('div');
+      priceValues.className = 'dealer-search-price-values';
+      const lowText = document.createElement('span');
+      const highText = document.createElement('span');
+      priceValues.append(lowText, highText);
+      priceOptions.appendChild(priceValues);
+      const priceSlider = document.createElement('div');
+      priceSlider.className = 'dealer-search-price-slider';
+      priceOptions.appendChild(priceSlider);
+      for (const key of ['minPrice', 'maxPrice']) {
+        const handle = document.createElement('button');
+        handle.type = 'button';
+        handle.className = 'dealer-search-price-handle';
+        handle.dataset.priceBound = key;
+        handle.setAttribute('role', 'slider');
+        handle.setAttribute('aria-label', key === 'minPrice' ? 'Минимальная цена' : 'Максимальная цена');
+        handle.setAttribute('aria-valuemin', String(minPrice));
+        handle.setAttribute('aria-valuemax', String(maxPrice));
+        priceSlider.appendChild(handle);
+      }
+      if (filters.classList.contains('generic-filters')) {
+        filters.style.setProperty('--facet-count', String(filters.childElementCount));
+      }
+
+      const readFavorites = () => {
+        try { return JSON.parse(localStorage.getItem('omoikiri:favorites') || '[]'); }
+        catch { return []; }
+      };
+      const render = () => {
+        filters.querySelectorAll('[data-facet]').forEach((button) => {
+          button.setAttribute('aria-pressed', String(state[button.dataset.facet] === button.dataset.value));
+        });
+        lowText.textContent = searchPriceText(state.minPrice);
+        highText.textContent = searchPriceText(state.maxPrice);
+        const span = maxPrice - minPrice || 1;
+        priceSlider.style.setProperty('--low', ((state.minPrice - minPrice) / span * 100) + '%');
+        priceSlider.style.setProperty('--high', ((state.maxPrice - minPrice) / span * 100) + '%');
+        priceSlider.querySelectorAll('[data-price-bound]').forEach((handle) => {
+          handle.setAttribute('aria-valuenow', String(state[handle.dataset.priceBound]));
+          handle.setAttribute('aria-valuetext', searchPriceText(state[handle.dataset.priceBound]));
+        });
+        const visible = products.filter(({ item, detail, variants, material }) =>
+          (!state.category || item.category === state.category) &&
+          (!state.filter || String(detail.filter) === state.filter) &&
+          (!state.pullout || String(detail.pullout) === state.pullout) &&
+          (!state.flexhose || String(detail.flexhose) === state.flexhose) &&
+          (!state.material || (sinkOnly ? detail.materials?.includes(state.material) : material === state.material)) &&
+          (!state.bowlSize || detail.bowlSizes?.includes(state.bowlSize)) &&
+          (!state.mount || detail.asmbl?.includes(state.mount)) &&
+          (!state.shape || detail.shapes?.includes(state.shape)) &&
+          variants.some((variant) => (!state.color || variant.color === state.color) &&
+            variant.price >= state.minPrice && variant.price <= state.maxPrice));
+        main.classList.toggle('no-matches', visible.length === 0);
+        count.textContent = String(visible.length) + ' ';
+        const ruCount = visible.length % 10 === 1 && visible.length % 100 !== 11 ? 'товар'
+          : visible.length % 10 >= 2 && visible.length % 10 <= 4 &&
+            (visible.length % 100 < 12 || visible.length % 100 > 14) ? 'товара' : 'товаров';
+        count.append(searchLabel(ruCount, 'тауар'));
+        grid.replaceChildren();
+        const favorites = readFavorites();
+        for (const { item, variants } of visible) {
+          const preferredColor = !state.color ? ruResultBySlug.get(item.slug)?.color : '';
+          const variant = variants.find((entry) => entry.color === preferredColor &&
+            entry.price >= state.minPrice && entry.price <= state.maxPrice) ||
+            variants.find((entry) => (!state.color || entry.color === state.color) &&
+            entry.price >= state.minPrice && entry.price <= state.maxPrice) || variants[0];
+          const card = document.createElement('article');
+          card.className = 'dealer-search-result-card';
+          const link = document.createElement('a');
+          link.href = productHref(item).replace(/\?.*$/, '') +
+            (variant.color ? '?attribute_pa_color=' + encodeURIComponent(variant.color) : '');
+          link.className = 'dealer-search-result-link';
+          const imageWrap = document.createElement('span');
+          imageWrap.className = 'dealer-search-result-image';
+          const image = document.createElement('img');
+          image.src = variant.image || item.image;
+          image.alt = item.title;
+          image.loading = 'lazy';
+          imageWrap.appendChild(image);
+          const title = document.createElement('span');
+          title.className = 'dealer-search-result-card-title';
+          title.textContent = item.title;
+          link.append(imageWrap, title);
+          if (variant.price) {
+            const price = document.createElement('span');
+            price.className = 'dealer-search-result-price';
+            price.textContent = searchPriceText(variant.price);
+            link.appendChild(price);
+          }
+          card.appendChild(link);
+          if (variant.sale) {
+            const badge = document.createElement('span');
+            badge.className = 'dealer-search-result-badge';
+            badge.textContent = 'SALE!';
+            card.appendChild(badge);
+          }
+          const favorite = document.createElement('button');
+          favorite.type = 'button';
+          favorite.className = 'dealer-search-result-favorite';
+          favorite.setAttribute('aria-label', 'В избранное');
+          const favoriteId = item.slug + '-' + variant.sku.toLowerCase();
+          favorite.setAttribute('aria-pressed', String(favorites.some((entry) => entry.id === favoriteId)));
+          const heart = document.createElement('img');
+          heart.src = ROOT + 'assets/img/default/heart.svg';
+          heart.alt = '';
+          favorite.appendChild(heart);
+          favorite.addEventListener('click', () => {
+            const list = readFavorites();
+            const index = list.findIndex((entry) => entry.id === favoriteId);
+            if (index >= 0) list.splice(index, 1);
+            else list.push({ id: favoriteId, slug: item.slug, href: link.href,
+              image: image.src, title: item.title, price: variant.price ? searchPriceText(variant.price) : '',
+              article: variant.sku, colorCode: variant.color });
+            localStorage.setItem('omoikiri:favorites', JSON.stringify(list));
+            document.cookie = encodeURIComponent('omoikiri:favorites') + '=' +
+              encodeURIComponent(JSON.stringify(list)) + '; path=/; max-age=31536000; SameSite=Lax';
+            favorite.setAttribute('aria-pressed', String(index < 0));
+            updateDealerHeaderCounts();
+          });
+          card.appendChild(favorite);
+          grid.appendChild(card);
+        }
+      };
+
+      filters.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-facet]');
+        if (!button) return;
+        const key = button.dataset.facet;
+        state[key] = state[key] === button.dataset.value ? '' : button.dataset.value;
+        render();
+      });
+      const setPrice = (key, value) => {
+        state[key] = Math.max(minPrice, Math.min(maxPrice, value));
+        if (key === 'minPrice') state[key] = Math.min(state[key], state.maxPrice);
+        else state[key] = Math.max(state[key], state.minPrice);
+        render();
+      };
+      let activePriceHandle = null;
+      const priceFromPointer = (event) => {
+        const rect = priceSlider.getBoundingClientRect();
+        const fraction = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        return minPrice + Math.round(fraction * (maxPrice - minPrice) / 1000) * 1000;
+      };
+      priceSlider.addEventListener('pointerdown', (event) => {
+        const value = priceFromPointer(event);
+        activePriceHandle = event.target.dataset.priceBound ||
+          (Math.abs(value - state.minPrice) <= Math.abs(value - state.maxPrice) ? 'minPrice' : 'maxPrice');
+        priceSlider.setPointerCapture(event.pointerId);
+        setPrice(activePriceHandle, value);
+      });
+      priceSlider.addEventListener('pointermove', (event) => {
+        if (activePriceHandle !== null) setPrice(activePriceHandle, priceFromPointer(event));
+      });
+      const finishPriceDrag = () => { activePriceHandle = null; };
+      priceSlider.addEventListener('pointerup', finishPriceDrag);
+      priceSlider.addEventListener('pointercancel', finishPriceDrag);
+      priceSlider.addEventListener('keydown', (event) => {
+        const key = event.target.dataset.priceBound;
+        if (!key) return;
+        const delta = { ArrowLeft: -1000, ArrowDown: -1000, ArrowRight: 1000, ArrowUp: 1000 }[event.key];
+        if (delta === undefined && event.key !== 'Home' && event.key !== 'End') return;
+        event.preventDefault();
+        setPrice(key, event.key === 'Home' ? minPrice : event.key === 'End' ? maxPrice : state[key] + delta);
+      });
+      render();
+    }).catch(() => {
+      count.append(searchLabel('Не удалось загрузить результаты поиска', 'Іздеу нәтижелерін жүктеу мүмкін болмады'));
+    });
   }
 
   function renderSuggestions(items, query) {
     const box = createSuggestionsBox();
-    if (!query || normalizeSearch(query).length < 2) {
+    const normalizedQuery = normalizeSearch(query);
+    if (!normalizedQuery || (normalizedQuery.length < 2 && !/^\d$/.test(normalizedQuery))) {
       box.classList.remove('show');
       box.innerHTML = '';
       return;
@@ -2021,26 +2926,21 @@
     const update = () => {
       const query = input.value;
       loadSearchIndex()
-        .then((index) => renderSuggestions(searchMatches(index, query), query))
-        .catch(() => renderSuggestions([], query));
+        .then((index) => {
+          if (input.value === query) renderSuggestions(searchMatches(index, query), query);
+        })
+        .catch(() => {
+          if (input.value === query) renderSuggestions([], query);
+        });
     };
 
     input.addEventListener('input', update);
     input.addEventListener('focus', update);
-    input.addEventListener('keydown', (event) => {
-      if (event.key !== 'Enter') return;
-      event.preventDefault();
-      const first = document.querySelector('.dealer-search-suggestion');
-      if (first) window.location.href = first.href;
-      else update();
-    });
-
     if (form) {
       form.addEventListener('submit', (event) => {
         event.preventDefault();
-        const first = document.querySelector('.dealer-search-suggestion');
-        if (first) window.location.href = first.href;
-        else update();
+        const query = input.value.trim();
+        if (query) window.location.href = ROOT + '?s=' + encodeURIComponent(query);
       });
     }
 
@@ -2290,7 +3190,7 @@
   }
 
   function init() {
-    setSiteFontFaces();
+    setKazakhFontFaces();
     addStyle();
     ensureInfoSearch();
     ensureInfoMobileMenu();
@@ -2304,6 +3204,7 @@
     bindSearchState();
     bindLightboxState();
     bindLocalSearchSuggestions();
+    renderSearchResults();
     let languageRefreshPending = false;
     new MutationObserver((mutations) => {
       if (document.documentElement.lang !== 'kk' || languageRefreshPending) return;
@@ -2323,7 +3224,15 @@
     });
     window.setTimeout(updateDealerHeaderCounts, 250);
     window.setTimeout(updateDealerHeaderCounts, 1200);
-    if ((localStorage.getItem(STORE_KEY) || localStorage.getItem('omoikiriDealerLangMobile')) === 'kz') {
+    const url = new URL(window.location.href);
+    const legacyLanguage = url.searchParams.get('lang');
+    if (legacyLanguage === 'kz') {
+      localStorage.setItem(STORE_KEY, 'kz');
+      url.searchParams.delete('lang');
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+    }
+    if (legacyLanguage === 'kz' ||
+        (localStorage.getItem(STORE_KEY) || localStorage.getItem('omoikiriDealerLangMobile')) === 'kz') {
       applyKz(false);
     }
   }
