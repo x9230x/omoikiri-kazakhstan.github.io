@@ -141,3 +141,13 @@ h3 {
 .hide {
     display: none!important;
 }
+
+/* The same Kazakh-capable font must be available before the language script runs. */
+@font-face { font-family: "GothamProRegular"; src: url("/assets/fonts/Montserrat-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProLight"; src: url("/assets/fonts/Montserrat-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProLight"; src: url("/assets/fonts/Montserrat-300.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProMedium"; src: url("/assets/fonts/Montserrat-500.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProMedium"; src: url("/assets/fonts/Montserrat-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProBold"; src: url("/assets/fonts/Montserrat-700.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProBold"; src: url("/assets/fonts/Montserrat-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProItalic"; src: url("/assets/fonts/Montserrat-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
