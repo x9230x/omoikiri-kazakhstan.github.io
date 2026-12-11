@@ -2840,7 +2840,12 @@
     "sku": "4992038",
     "category": "omoikiri-home",
     "colors": [],
-    "variations": []
+    "variations": [
+      { "color": "veg", "sku": "4992038", "price": 11688 },
+      { "color": "uni", "sku": "4992037", "price": 12788 },
+      { "color": "santoku", "sku": "4992036", "price": 17588 },
+      { "color": "chief", "sku": "4992035", "price": 18888 }
+    ]
   },
   {
     "slug": "damascus-suminagashi",
@@ -2848,7 +2853,12 @@
     "sku": "4996237",
     "category": "omoikiri-home",
     "colors": [],
-    "variations": []
+    "variations": [
+      { "color": "veg", "sku": "4996237", "price": 8088 },
+      { "color": "uni", "sku": "4996236", "price": 10488 },
+      { "color": "santoku", "sku": "4996235", "price": 14188 },
+      { "color": "chief", "sku": "4996234", "price": 16488 }
+    ]
   },
   {
     "slug": "db-01",

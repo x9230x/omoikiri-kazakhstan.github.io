@@ -89,6 +89,10 @@
       background: #fff;
     }
 
+    .dealer-cart-product-link { color: inherit; text-decoration: none; }
+    .dealer-cart-product-link:hover { text-decoration: underline; }
+    .dealer-cart-product-link:focus-visible { outline: 2px solid #222; outline-offset: 4px; }
+    .dealer-cart-image-link { display: block; line-height: 0; }
     .dealer-cart-row img {
       width: 104px;
       height: 104px;
@@ -268,6 +272,10 @@
         min-height: 44px;
       }
 
+      .dealer-cart-row > .dealer-cart-image-link {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+      }
       .dealer-cart-row img {
         grid-column: 1;
         grid-row: 1 / span 2;
@@ -357,6 +365,7 @@
 
   <script>
     const discontinuedSkus = new Set([
+      "4993026", "4993176",
       '4993469', '4993459', '4993487', '4993744', '4993291',
       '4993935', '4993845', '4993875', '4993917', '4993247',
       '4993508', '4973056', '4994174', '4994139', '4994270',
@@ -423,7 +432,7 @@
       let stored;
       try { stored = JSON.parse(localStorage.getItem('omoikiriCart') || 'null'); } catch { stored = null; }
       if (Array.isArray(stored) && stored.length) {
-        const available = stored.filter((item) => !discontinuedSkus.has(String(item?.article || item?.sku || '').trim()));
+        const available = stored.filter((item) => !discontinuedSkus.has(String(item?.article || item?.sku || '').trim()) && !(['kitagawa-86-lb', 'yamakawa-75-u-i'].includes(item?.slug) && String(item?.colorCode || '').toLowerCase() === 'az'));
         if (available.length !== stored.length) localStorage.setItem('omoikiriCart', JSON.stringify(available));
         return available;
       }
@@ -431,6 +440,25 @@
     }
 
     let cart = readCart();
+    const variationPages = new Map();
+
+    async function productVariantRub(item, sku) {
+      const href = productHref(item);
+      if (!href || !sku) return 0;
+      const pathname = new URL(href, location.origin).pathname;
+      if (!variationPages.has(pathname)) {
+        variationPages.set(pathname, fetch(pathname, { cache: 'no-store' })
+          .then((response) => response.ok ? response.text() : '')
+          .then((html) => {
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const raw = doc.querySelector('form.variations_form[data-product_variations]')?.getAttribute('data-product_variations');
+            return raw ? JSON.parse(raw) : [];
+          })
+          .catch(() => []));
+      }
+      const variants = await variationPages.get(pathname);
+      return Number(variants.find((variant) => String(variant.sku) === sku)?.display_price) || 0;
+    }
 
     async function refreshCartPrices() {
       const response = await fetch('/api/prices', { cache: 'no-store' });
@@ -439,7 +467,10 @@
       let changed = false;
       for (const item of cart) {
         const sku = String(item.article || item.sku || '');
-        const rub = Number(bySku[sku] || bySlug[item.slug]?.default?.rub);
+        const fallback = bySlug[item.slug]?.default;
+        const rub = Number(bySku[sku]) ||
+          ((!sku || String(fallback?.sku) === sku) ? Number(fallback?.rub) : 0) ||
+          await productVariantRub(item, sku);
         if (!rub) continue;
         const price = Math.ceil((rub * 6.1 - 880) / 1000) * 1000 + 880;
         if (Number(item.price) !== price) {
@@ -482,6 +513,18 @@
       renderCart();
     }
 
+    function productHref(item) {
+      let url;
+      try {
+        const saved = new URL(item.href || item.url || '', location.origin);
+        if (saved.origin === location.origin && /^\/product\/[a-z0-9-]+\/(?:index\.html)?$/.test(saved.pathname)) url = saved;
+      } catch {}
+      if (!url && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug || '')) url = new URL('/product/' + item.slug + '/', location.origin);
+      if (!url) return '';
+      if (item.colorCode) url.searchParams.set('attribute_pa_color', item.colorCode);
+      return url.pathname + url.search;
+    }
+
     function renderCart() {
       const list = document.querySelector('#cart-list');
       if (!cart.length) {
@@ -502,11 +545,13 @@
           const safeImage = escapeHtml(localizeImage(product.image));
           const safeFallbackImage = '/assets/remote/omoikiri.ru/wp-content/themes/twentynineteen/img/default/logo_black.svg';
           const safeId = escapeHtml(item.id);
+          const href = escapeHtml(productHref(item));
+          const image = `<img src="${safeImage}" data-fallback-src="${safeFallbackImage}" alt="${safeProductName}">`;
           return `
             <article class="dealer-cart-row">
-              <img src="${safeImage}" data-fallback-src="${safeFallbackImage}" alt="${safeProductName}">
+              ${href ? `<a class="dealer-cart-product-link dealer-cart-image-link" href="${href}">${image}</a>` : image}
               <div>
-                <h2>${safeProductName}</h2>
+                <h2>${href ? `<a class="dealer-cart-product-link" href="${href}">${safeProductName}</a>` : safeProductName}</h2>
                 <p>${safeDetails}</p>
               </div>
               <div class="dealer-cart-stepper">
