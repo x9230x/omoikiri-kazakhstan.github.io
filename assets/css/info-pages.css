@@ -22,6 +22,16 @@
   font-display: swap;
 }
 
+/* Use the Kazakh-capable typeface from the first render on both languages. */
+@font-face { font-family: "GothamProRegular"; src: url("/assets/fonts/Montserrat-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProLight"; src: url("/assets/fonts/Montserrat-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProLight"; src: url("/assets/fonts/Montserrat-300.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProMedium"; src: url("/assets/fonts/Montserrat-500.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProMedium"; src: url("/assets/fonts/Montserrat-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProBold"; src: url("/assets/fonts/Montserrat-700.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProBold"; src: url("/assets/fonts/Montserrat-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "GothamProItalic"; src: url("/assets/fonts/Montserrat-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
 body.dealer-info-page {
   --white: #fff;
   --primary-grey: #d7d7d7;
@@ -343,6 +353,174 @@ body.dealer-service-page .dealer-info-grid {
   border-top: 1px solid #cacaca;
 }
 
+/* Kazakhstan service: RU page composition with locally confirmed information. */
+body.dealer-service-page .dealer-info-main {
+  padding-bottom: 45px;
+}
+
+body.dealer-service-page .dealer-info-wrap {
+  box-sizing: border-box;
+  max-width: 1340px;
+  padding: 50px clamp(50px, 10vw, 145px);
+}
+
+body.dealer-service-page .dealer-info-grid {
+  gap: 90px;
+}
+
+.dealer-service-navigation {
+  max-width: 630px;
+  margin: 48px auto 0;
+}
+
+.dealer-service-navigation label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.dealer-service-navigation select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 35px 9px 10px;
+  border: 0;
+  border-bottom: 2px solid #202020;
+  border-radius: 0;
+  background: #fff;
+  color: #202020;
+  font-family: "GothamProRegular", Arial, Helvetica, sans-serif;
+  font-size: 26px;
+  text-transform: uppercase;
+}
+
+.dealer-service-navigation > p {
+  margin: 16px 10px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dealer-service-gallery {
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+.dealer-service-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 400px;
+  scroll-margin-top: 75px;
+}
+
+.dealer-service-row:nth-child(even) img {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.dealer-service-row-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  box-sizing: border-box;
+  padding: 40px;
+}
+
+.dealer-service-row-copy > div {
+  max-width: 420px;
+}
+
+.dealer-service-icon {
+  display: inline-flex;
+  flex: 0 0 60px;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border: 3px solid #999;
+  border-radius: 50%;
+  color: #777;
+  font-family: "GothamProBold", Arial, Helvetica, sans-serif;
+  font-size: 30px;
+  font-style: normal;
+}
+
+.dealer-service-row h2 {
+  margin: 0 0 12px;
+  font-family: "GothamProBold", Arial, Helvetica, sans-serif;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.dealer-service-row p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.dealer-service-row p + p {
+  margin-top: 8px;
+}
+
+.dealer-service-row > img {
+  display: block;
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+.dealer-service-faq {
+  padding: 85px 50px;
+  background: #ecebe6;
+}
+
+.dealer-service-faq-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.dealer-service-faq h2,
+.dealer-service-question h2 {
+  margin: 0 0 32px;
+  font-family: "GothamProBold", Arial, Helvetica, sans-serif;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.dealer-service-faq details {
+  padding: 22px 0;
+  border-top: 1px solid #c8c7c2;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.dealer-service-faq details:last-child {
+  border-bottom: 1px solid #c8c7c2;
+}
+
+.dealer-service-faq summary {
+  cursor: pointer;
+  font-family: "GothamProBold", Arial, Helvetica, sans-serif;
+  font-size: 19px;
+}
+
+.dealer-service-faq details p {
+  max-width: 750px;
+  margin: 16px 0 0;
+}
+
+body.dealer-service-page .dealer-service-question {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 75px 50px 90px;
+  border-top: 0;
+}
+
+body.dealer-service-page .dealer-service-question p {
+  margin: 0 0 24px;
+  font-size: 15px;
+}
+
 body.dealer-dealers-page .dealer-info-grid {
   display: block;
 }
@@ -566,5 +744,79 @@ body.dealer-contact-page .dealer-location-card h2 {
   body.dealer-contact-page .dealer-location-card {
     min-height: 0;
     padding: 25px 0;
+  }
+}
+
+@media (max-width: 900px) {
+  body.dealer-service-page .dealer-info-wrap {
+    padding: 35px;
+  }
+
+  body.dealer-service-page .dealer-info-grid {
+    gap: 34px;
+  }
+
+  .dealer-service-row {
+    grid-template-columns: 1fr;
+  }
+
+  .dealer-service-row > img,
+  .dealer-service-row:nth-child(even) img {
+    grid-column: 1;
+    grid-row: 1;
+    height: min(75vw, 400px);
+  }
+
+  .dealer-service-row-copy {
+    justify-content: flex-start;
+    min-height: 180px;
+    padding: 35px 25px;
+  }
+}
+
+@media (max-width: 560px) {
+  body.dealer-service-page .dealer-info-wrap {
+    padding: 25px;
+  }
+
+  .dealer-service-navigation {
+    margin-top: 45px;
+  }
+
+  .dealer-service-navigation select {
+    font-size: 20px;
+  }
+
+  .dealer-service-row-copy {
+    gap: 16px;
+    padding: 30px 25px;
+  }
+
+  .dealer-service-icon {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 25px;
+  }
+
+  .dealer-service-row h2 {
+    font-size: 18px;
+  }
+
+  .dealer-service-faq {
+    padding: 55px 25px;
+  }
+
+  .dealer-service-faq h2,
+  .dealer-service-question h2 {
+    font-size: 26px;
+  }
+
+  .dealer-service-faq summary {
+    font-size: 17px;
+  }
+
+  body.dealer-service-page .dealer-service-question {
+    padding: 55px 25px 70px;
   }
 }
