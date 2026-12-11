@@ -36,6 +36,7 @@
   const shareLinkText = document.getElementById('shareLinkText');
   const printTotal = document.getElementById('printTotal');
   const detailsCache = new Map();
+  let priceBySku = null;
   const colorNames = {
     az: 'азур',
     be: 'бежевый',
@@ -283,9 +284,17 @@
     return (slug || 'product') + '-' + String(value || 'default').toLowerCase().replace(/[^a-z0-9а-яё-]+/gi, '-');
   }
 
-  function parseDetails(html, colorCode) {
+  function parseDetails(html, favorite) {
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const details = { sku: '', color: '', price: '', image: '' };
+    const colorCode = favorite.colorCode || colorCodeFromHref(favorite.href);
+    const attributes = {};
+    try {
+      new URL(favorite.href, window.location.href).searchParams.forEach((value, key) => {
+        if (key.startsWith('attribute_') && value) attributes[key] = value;
+      });
+    } catch (error) {}
+    if (colorCode) attributes.attribute_pa_color = colorCode;
     const select = doc.querySelector('select[name="attribute_pa_color"]');
 
     if (select && colorCode) {
@@ -302,7 +311,12 @@
           const itemColor = item?.attributes?.attribute_pa_color || '';
           return !DISCONTINUED_SKUS.has(sku) && !isDiscontinuedSlugColor(slug, itemColor);
         });
-        const variation = variations.find((item) => item.attributes?.attribute_pa_color === colorCode) || variations[0];
+        const requested = Object.entries(attributes);
+        const variation = (requested.length && variations.find((item) =>
+          requested.every(([name, value]) => item.attributes?.[name] === value))) ||
+          variations.find((item) => String(item.variation_id) === String(favorite.variationId) && favorite.variationId) ||
+          variations.find((item) => String(item.sku) === String(article(favorite))) ||
+          (variations.length === 1 ? variations[0] : null);
         details.sku = variation?.sku || '';
         details.price = priceFromRub(variation?.display_price) || priceFromRubText(variation?.price_html);
         details.image = variation?.image?.full_src || variation?.image?.url || variation?.image?.src || variation?.variation_gallery_images?.[0]?.full_src || variation?.variation_gallery_images?.[0]?.url || variation?.variation_gallery_images?.[0]?.src || '';
@@ -345,7 +359,7 @@
 
     const promise = fetch(new URL(item.href, window.location.href), { credentials: 'same-origin' })
       .then((response) => response.ok ? response.text() : '')
-      .then((html) => html ? parseDetails(html, colorCode) : { sku: '', color: '' })
+      .then((html) => html ? parseDetails(html, item) : { sku: '', color: '' })
       .catch(() => ({ sku: '', color: '' }));
 
     detailsCache.set(key, promise);
@@ -362,7 +376,7 @@
       const slug = slugFromHref(item.href) || item.slug || '';
       const legacyId = slug && currentArticle && item.id !== favoriteKey(slug, currentArticle);
       const messyTitle = cleanProductTitle(item.title) !== String(item.title || '').replace(/\s+/g, ' ').trim();
-      const needsVariantRefresh = Boolean((item.colorCode || colorCodeFromHref(item.href)) && item.href);
+      const needsVariantRefresh = Boolean(item.href && (item.colorCode || item.href.includes('attribute_')));
 
       if (!shortArticle && !missingColor && !missingPrice && !missingImage && !legacyId && !messyTitle && !needsVariantRefresh) return item;
 
@@ -376,7 +390,7 @@
         sku: sku || item.sku,
         color,
         image: localizeImage(item.image || details.image),
-        price: details.price || cleanPrice(item.price),
+        price: priceFromRub(priceBySku?.[sku]) || details.price || cleanPrice(item.price),
         title: titleWithColor(item.title, color)
       };
     }));
@@ -482,6 +496,7 @@
   render();
   fetch('/api/prices').then((response) => response.ok ? response.json() : null).then((data) => {
     if (!data?.bySku) return;
+    priceBySku = data.bySku;
     const items = readFavorites();
     let changed = false;
     for (const item of items) {
