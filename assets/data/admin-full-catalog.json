@@ -718,10 +718,9 @@
   {
     "slug": "akita-s",
     "name": "Akita-S",
-    "sku": "4994436",
+    "sku": "4994438",
     "category": "taps",
     "colors": [
-      "az",
       "ib",
       "rg",
       "sl",
@@ -729,14 +728,10 @@
       "gb",
       "bn",
       "lg",
-      "c"
+      "c",
+      "az"
     ],
     "variations": [
-      {
-        "color": "az",
-        "sku": "4994436",
-        "price": 67788
-      },
       {
         "color": "ib",
         "sku": "4994438",
@@ -776,6 +771,11 @@
         "color": "c",
         "sku": "4994330",
         "price": 48088
+      },
+      {
+        "color": "az",
+        "sku": "4994436",
+        "price": 67788
       }
     ]
   },
@@ -3183,23 +3183,18 @@
   {
     "slug": "dry-03-pro",
     "name": "DRY-03-Pro",
-    "sku": "4999062",
+    "sku": "4999041",
     "category": "acs",
     "colors": [
-      "az",
       "cn",
       "do",
       "wg",
       "wh",
       "gb",
-      "mo"
+      "mo",
+      "az"
     ],
     "variations": [
-      {
-        "color": "az",
-        "sku": "4999062",
-        "price": 58088
-      },
       {
         "color": "cn",
         "sku": "4999041",
@@ -3229,6 +3224,11 @@
         "color": "mo",
         "sku": "4999144",
         "price": 56888
+      },
+      {
+        "color": "az",
+        "sku": "4999062",
+        "price": 58088
       }
     ]
   },
@@ -3681,10 +3681,9 @@
   {
     "slug": "kanto",
     "name": "Kanto",
-    "sku": "4994425",
+    "sku": "4994427",
     "category": "taps",
     "colors": [
-      "az",
       "ib",
       "rg",
       "sl",
@@ -3694,14 +3693,10 @@
       "bn",
       "lg",
       "c",
-      "gm-bl"
+      "gm-bl",
+      "az"
     ],
     "variations": [
-      {
-        "color": "az",
-        "sku": "4994425",
-        "price": 63988
-      },
       {
         "color": "ib",
         "sku": "4994427",
@@ -3751,6 +3746,11 @@
         "color": "gm-bl",
         "sku": "4994605",
         "price": 44788
+      },
+      {
+        "color": "az",
+        "sku": "4994425",
+        "price": 63988
       }
     ]
   },
@@ -4730,21 +4730,15 @@
   {
     "slug": "kitagawa-86-lb",
     "name": "Kitagawa 86-LB",
-    "sku": "4993026",
+    "sku": "4993794",
     "category": "sinks",
     "colors": [
-      "az",
       "gb",
       "gr",
       "wg",
       "wh"
     ],
     "variations": [
-      {
-        "color": "az",
-        "sku": "4993026",
-        "price": 63188
-      },
       {
         "color": "gb",
         "sku": "4993794",
@@ -5710,10 +5704,9 @@
   {
     "slug": "nagano",
     "name": "Nagano",
-    "sku": "4994431",
+    "sku": "4994433",
     "category": "taps",
     "colors": [
-      "az",
       "ib",
       "rg-lg",
       "sl",
@@ -5730,14 +5723,10 @@
       "bl",
       "es",
       "wh",
-      "pl"
+      "pl",
+      "az"
     ],
     "variations": [
-      {
-        "color": "az",
-        "sku": "4994431",
-        "price": 51188
-      },
       {
         "color": "ib",
         "sku": "4994433",
@@ -5822,6 +5811,11 @@
         "color": "pl",
         "sku": "4974064",
         "price": 30588
+      },
+      {
+        "color": "az",
+        "sku": "4994431",
+        "price": 51188
       }
     ]
   },
@@ -6122,10 +6116,9 @@
   {
     "slug": "nakagawa-2-plus",
     "name": "Nakagawa 2 Plus",
-    "sku": "4994442",
+    "sku": "4994444",
     "category": "taps",
     "colors": [
-      "az",
       "ib",
       "gr",
       "rg",
@@ -6141,14 +6134,10 @@
       "lg",
       "c",
       "bl",
-      "es"
+      "es",
+      "az"
     ],
     "variations": [
-      {
-        "color": "az",
-        "sku": "4994442",
-        "price": 42088
-      },
       {
         "color": "ib",
         "sku": "4994444",
@@ -6228,6 +6217,11 @@
         "color": "es",
         "sku": "4994501",
         "price": 27088
+      },
+      {
+        "color": "az",
+        "sku": "4994442",
+        "price": 42088
       }
     ]
   },
@@ -6711,7 +6705,6 @@
       "gr",
       "ab-022",
       "sa",
-      "az",
       "be",
       "c",
       "pa",
@@ -6726,7 +6719,8 @@
       "rg",
       "ch",
       "sl",
-      "to"
+      "to",
+      "az"
     ],
     "variations": [
       {
@@ -6748,11 +6742,6 @@
         "color": "sa",
         "sku": "4975020",
         "price": 5588
-      },
-      {
-        "color": "az",
-        "sku": "4995068",
-        "price": 15288
       },
       {
         "color": "be",
@@ -6827,6 +6816,11 @@
       {
         "color": "to",
         "sku": "4995071",
+        "price": 15288
+      },
+      {
+        "color": "az",
+        "sku": "4995068",
         "price": 15288
       }
     ]
@@ -7817,17 +7811,17 @@
   {
     "slug": "ot-01",
     "name": "OT-01",
-    "sku": "4996044",
+    "sku": "4996045",
     "category": "acs",
     "colors": [
       "ib",
       "wh",
       "rg",
       "sl",
-      "az",
       "gr",
       "r",
-      "bl"
+      "bl",
+      "az"
     ],
     "variations": [
       {
@@ -7851,11 +7845,6 @@
         "price": 4688
       },
       {
-        "color": "az",
-        "sku": "4996044",
-        "price": 4688
-      },
-      {
         "color": "gr",
         "sku": "4996038",
         "price": 4688
@@ -7868,6 +7857,11 @@
       {
         "color": "bl",
         "sku": "4996003",
+        "price": 4688
+      },
+      {
+        "color": "az",
+        "sku": "4996044",
         "price": 4688
       }
     ]
@@ -10243,28 +10237,23 @@
   {
     "slug": "takamatsu-s",
     "name": "Takamatsu-S",
-    "sku": "4994492",
+    "sku": "4994564",
     "category": "taps",
     "colors": [
       "gm",
-      "az",
       "gr",
       "wh",
       "gb",
       "bn",
       "lg",
-      "bl"
+      "bl",
+      "az"
     ],
     "variations": [
       {
         "color": "gm",
         "sku": "4994564",
         "price": 50788
-      },
-      {
-        "color": "az",
-        "sku": "4994492",
-        "price": 67788
       },
       {
         "color": "gr",
@@ -10295,6 +10284,11 @@
         "color": "bl",
         "sku": "4994570",
         "price": 50788
+      },
+      {
+        "color": "az",
+        "sku": "4994492",
+        "price": 67788
       }
     ]
   },
@@ -12707,7 +12701,7 @@
   {
     "slug": "yamakawa-75-u-i",
     "name": "Yamakawa 75-U/I",
-    "sku": "4993176",
+    "sku": "4997459",
     "category": "sinks",
     "colors": [
       "mo",
@@ -12715,7 +12709,6 @@
       "gb",
       "gr",
       "wg",
-      "az",
       "wh"
     ],
     "variations": [
@@ -12743,11 +12736,6 @@
         "color": "wg",
         "sku": "4993181",
         "price": 101888
-      },
-      {
-        "color": "az",
-        "sku": "4993176",
-        "price": 63588
       },
       {
         "color": "wh",
@@ -13059,6 +13047,22 @@
         "color": "sa",
         "sku": "4993416",
         "price": 23388
+      }
+    ]
+  },
+  {
+    "slug": "nagare-pro",
+    "name": "Nagare Pro",
+    "sku": "4995055",
+    "category": "disposers",
+    "colors": [
+      "green"
+    ],
+    "variations": [
+      {
+        "color": "green",
+        "sku": "4995055",
+        "price": 74888
       }
     ]
   }

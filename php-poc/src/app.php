@@ -166,9 +166,9 @@ function catalog_file(): array
 
 function live_prices(PDO $db): array
 {
-    $previousSalePrices = (object) ['4995061' => 186880, '4998004' => 222880];
-    $empty = ['bySku' => new stdClass(), 'regularBySku' => new stdClass(),
-        'bySlug' => new stdClass(), 'oldPriceKztBySku' => $previousSalePrices, 'fetchedAt' => null];
+    $oldPrices = manual_old_prices($db);
+    $empty = ['oldPriceKztBySku' => (object) $oldPrices, 'bySku' => new stdClass(), 'regularBySku' => new stdClass(),
+        'bySlug' => new stdClass(), 'fetchedAt' => null];
     $row = $db->query('SELECT payload, fetched_at FROM ru_price_snapshot WHERE id = 1')->fetch();
     if (!$row || !$row['payload']) {
         return apply_price_campaign($empty);
@@ -222,10 +222,85 @@ function live_prices(PDO $db): array
             $regularBySku[$sku] = (int) $regular;
         }
     }
-    return apply_price_campaign(['bySku' => (object) $bySku, 'regularBySku' => (object) $regularBySku,
-        'bySlug' => (object) $bySlug,
-        'oldPriceKztBySku' => $previousSalePrices,
-        'fetchedAt' => $row['fetched_at']]);
+    return apply_price_campaign(['oldPriceKztBySku' => (object) $oldPrices, 'bySku' => (object) $bySku, 'regularBySku' => (object) $regularBySku,
+        'bySlug' => (object) $bySlug, 'fetchedAt' => $row['fetched_at']]);
+}
+
+function legacy_redirect_target(string $path): ?string
+{
+    $legacy = trim(strtolower($path), '/');
+    if (preg_match('#^(?:en|kz)(?:/(.*))?$#', $legacy, $match)) {
+        $legacy = $match[1] ?? '';
+    }
+    $legacy = preg_replace('#/(?:index\.php|index\.html)$#', '', $legacy);
+    if ($legacy === '') {
+        return $path === '/' ? null : '/';
+    }
+    $sections = [
+        'catalog' => '/', 'catalog/moyki' => '/sinks/',
+        'catalog/rakovina-dlya-vannoy' => '/bathsinks/',
+        'catalog/rakoviny-dlya-vannoy' => '/bathsinks/',
+        'catalog/smesiteli' => '/taps/', 'catalog/izmelchiteli' => '/disposers/',
+        'catalog/dozatory' => '/dispenser/', 'catalog/filtry' => '/filters/',
+        'catalog/aksessuary' => '/acs/', 'catalog/omoikiri-home' => '/omoikiri-home/',
+        'o-kompanii' => '/about/', 'kontakty' => '/contact/',
+        'gde-kupit' => '/dealers/', 'servis' => '/service/',
+    ];
+    if (isset($sections[$legacy])) {
+        return $sections[$legacy];
+    }
+    if (preg_match('#^(catalog/[^/]+)/([a-z0-9_-]+)$#', $legacy, $match) &&
+        isset($sections[$match[1]]) && $sections[$match[1]] !== '/') {
+        $slug = str_replace('_', '-', trim($match[2], '_-'));
+        $product = dirname(__DIR__, 2) . '/product/' . $slug . '/index.html';
+        if (is_file($product)) {
+            return '/product/' . $slug . '/';
+        }
+        if (preg_match('/(?:^|_)(om_[0-9]+)$/', trim($match[2], '_'), $sku)) {
+            $shortSlug = str_replace('_', '-', $sku[1]);
+            if (is_file(dirname(__DIR__, 2) . '/product/' . $shortSlug . '/index.html')) {
+                return '/product/' . $shortSlug . '/';
+            }
+        }
+        return $sections[$match[1]];
+    }
+    return null;
+}
+
+function legacy_redirect_location(string $path, string $query = ''): ?string
+{
+    $target = legacy_redirect_target($path);
+    if ($target === null) return null;
+    parse_str($query, $params);
+    if (preg_match('#^/kz(?:/|$)#i', $path)) {
+        $params['lang'] = 'kz';
+    }
+    if (empty($params['s']) && isset($params['q']) && is_string($params['q'])) {
+        $params['s'] = $params['q'];
+    }
+    unset($params['q']);
+    $params = array_filter($params, static fn ($value) => !is_string($value) || trim($value) !== '');
+    $query = http_build_query($params, '', '&', PHP_QUERY_RFC3986);
+    return $target . ($query !== '' ? '?' . $query : '');
+}
+
+function send_page_not_found(): void
+{
+    http_response_code(404);
+    header('Content-Type: text/html; charset=UTF-8');
+    header('X-Robots-Tag: noindex');
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {
+        readfile(dirname(__DIR__, 2) . '/404.html');
+    }
+}
+
+function public_page_path(array $segments): bool
+{
+    if (!$segments || in_array($segments[0], ['api', 'php-poc', 'plesk', 'assets'], true)) {
+        return false;
+    }
+    return (bool) preg_match('#^[a-z0-9_-]+$#', $segments[0]) &&
+        !str_contains(end($segments), '.');
 }
 
 function serve_static(string $path): void
@@ -254,7 +329,8 @@ function serve_static(string $path): void
     $rootFiles = ['index.html', '404.html', 'cart.html', 'favicon.ico', 'robots.txt', 'sitemap.xml'];
     if (!in_array($segments[0], $publicDirs, true) &&
         !(count($segments) === 1 && in_array($segments[0], $rootFiles, true))) {
-        send_json(['error' => 'Not found'], 404);
+        if (public_page_path($segments)) send_page_not_found();
+        else send_json(['error' => 'Not found'], 404);
         return;
     }
     $file = realpath($root . DIRECTORY_SEPARATOR . implode(DIRECTORY_SEPARATOR, $segments));
@@ -262,7 +338,8 @@ function serve_static(string $path): void
         $file = realpath($file . DIRECTORY_SEPARATOR . 'index.html');
     }
     if ($file === false || !str_starts_with($file, $root . DIRECTORY_SEPARATOR) || !is_file($file)) {
-        send_json(['error' => 'Not found'], 404);
+        if (public_page_path($segments)) send_page_not_found();
+        else send_json(['error' => 'Not found'], 404);
         return;
     }
     $types = [
@@ -287,7 +364,15 @@ function serve_static(string $path): void
     }
     $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
     $modified = filemtime($file);
-    $etag = '"' . dechex($size) . '-' . dechex($modified ?: 0) . '"';
+    $html = null;
+    if ($extension === 'html' && $segments[0] === 'product') {
+        $html = preg_replace('#(assets/js/product-local\.js)(?:\?[^"\s<>]*)?#', '$1?v=20261129-az-sinks-only', (string) file_get_contents($file));
+        try { $html = apply_product_content($html, $segments[1] ?? ''); }
+        catch (Throwable $error) { error_log('Product content unavailable: ' . $error->getMessage()); }
+        $size = strlen($html);
+        $modified = max($modified ?: 0, filemtime(__FILE__) ?: 0);
+    }
+    $etag = $html !== null ? '"' . hash('sha256', $html) . '"' : '"' . dechex($size) . '-' . dechex($modified ?: 0) . '"';
     // URLs are stable across releases, so revalidate instead of caching forever.
     $maxAge = in_array($extension, ['html', 'json', 'xml', 'txt'], true) ? 0 :
         (in_array($extension, ['css', 'js'], true) ? 3600 : 86400);
@@ -300,7 +385,7 @@ function serve_static(string $path): void
     $range = $_SERVER['HTTP_RANGE'] ?? null;
     if ($range === null && in_array($method, ['GET', 'HEAD'], true)) {
         $ifNoneMatch = $_SERVER['HTTP_IF_NONE_MATCH'] ?? null;
-        $ifModifiedSince = $_SERVER['HTTP_IF_MODIFIED_SINCE'] ?? null;
+        $ifModifiedSince = $html !== null ? null : ($_SERVER['HTTP_IF_MODIFIED_SINCE'] ?? null);
         if (($ifNoneMatch !== null && trim($ifNoneMatch) === $etag) ||
             ($ifNoneMatch === null && $modified !== false && $ifModifiedSince !== null &&
                 strtotime($ifModifiedSince) !== false && strtotime($ifModifiedSince) >= $modified)) {
@@ -348,6 +433,10 @@ function serve_static(string $path): void
     if ($method === 'HEAD') {
         return;
     }
+    if ($html !== null) {
+        echo substr($html, $start, $end - $start + 1);
+        return;
+    }
     $stream = fopen($file, 'rb');
     if ($stream === false) {
         return;
@@ -370,6 +459,10 @@ function run_app(): void
     $path = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/');
     $path = $path === '' ? '/' : $path;
     $host = strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '', 2)[0]);
+    if ($host === 'www.omoikiri.kz' && in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+        header('Location: https://omoikiri.kz' . ($_SERVER['REQUEST_URI'] ?? '/'), true, 301);
+        return;
+    }
     if (!in_array($host, ['omoikiri.kz', 'www.omoikiri.kz'], true)) {
         header('X-Robots-Tag: noindex, nofollow');
     }
@@ -393,6 +486,15 @@ function run_app(): void
             send_json(['error' => 'Method not allowed'], 405);
             return;
         }
+        $redirect = legacy_redirect_location($path, $_SERVER['QUERY_STRING'] ?? '');
+        if ($redirect !== null) {
+            header('Location: ' . $redirect, true, 301);
+            return;
+        }
+        $search = $_GET['s'] ?? null;
+        if (in_array($path, ['/', '/index.html'], true) && is_string($search) && trim($search) !== '') {
+            header('X-Robots-Tag: noindex, follow');
+        }
         serve_static($path);
         return;
     }
@@ -400,11 +502,14 @@ function run_app(): void
     $routes = [
         '/api/catalog' => ['GET'], '/api/prices' => ['GET'], '/api/stock-public' => ['GET', 'OPTIONS'],
         '/api/orders' => ['POST'], '/api/inquiries' => ['POST'], '/api/orders/payment' => ['GET'],
+        '/api/payments/tiptop/check' => ['POST'], '/api/payments/tiptop/pay' => ['POST'],
+        '/api/payments/tiptop/fail' => ['POST'],
         '/api/admin/login' => ['POST'], '/api/admin/logout' => ['POST'],
         '/api/admin/session' => ['GET'], '/api/admin/access' => ['GET'],
         '/api/admin/orders' => ['GET'], '/api/admin/stock' => ['GET'],
         '/api/admin/products' => ['GET', 'POST'], '/api/admin/catalog-overrides' => ['GET'],
-        '/api/admin/stock-refresh' => ['POST'],
+        '/api/admin/stock-refresh' => ['POST'], '/api/admin/old-prices' => ['GET', 'PUT'],
+        '/api/admin/product-content' => ['GET', 'PUT', 'POST'],
     ];
     $param = null;
     if (preg_match('#^/api/admin/orders/([0-9]+)$#', $path, $match)) {
@@ -438,6 +543,11 @@ function run_app(): void
     if ($path === '/api/admin/session') { send_json(['authenticated' => authenticated()]); return; }
     if ($path === '/api/inquiries') { inquiry(); return; }
     $db = database();
+    if ($path === '/api/admin/old-prices') { admin_old_prices($db, $method); return; }
+    if ($path === '/api/admin/product-content') { admin_product_content($db, $method); return; }
+    if (str_starts_with($path, '/api/payments/tiptop/')) {
+        tiptop_notification($db, substr($path, strlen('/api/payments/tiptop/'))); return;
+    }
     if ($path === '/api/orders') { create_order($db); return; }
     if ($path === '/api/orders/payment') { order_payment($db); return; }
     if ($path === '/api/admin/access') { admin_access($db); return; }
@@ -478,7 +588,10 @@ function run_app(): void
 }
 
 require_once __DIR__ . '/storefront.php';
+require_once __DIR__ . '/old-prices.php';
 require_once __DIR__ . '/price-campaign.php';
+require_once __DIR__ . '/product-content.php';
+require_once __DIR__ . '/tiptop.php';
 require_once __DIR__ . '/admin.php';
 require_once __DIR__ . '/stock.php';
 require_once __DIR__ . '/sync.php';
