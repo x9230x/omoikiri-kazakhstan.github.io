@@ -565,9 +565,13 @@
       body.single-product .bread a {
         font-family: "GothamProBold", Arial, Helvetica, sans-serif !important;
         font-weight: 700 !important;
-        text-decoration: underline !important;
-        text-decoration-thickness: 1px !important;
-        text-underline-offset: 2px !important;
+        text-decoration: none !important;
+        border-bottom: none !important;
+      }
+
+      body.single-product :is(.woocommerce-breadcrumb, .breadcrumbs, .card_breadcrumbs, .breadcrumb, .bread) a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
       }
 
       body.single-product .sku,
