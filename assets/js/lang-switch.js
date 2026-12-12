@@ -10,6 +10,7 @@
   let searchIndexPromise = null;
 
   const exactMap = {
+    'Инфракрасный датчик реагирует на движение руки. Встроенный насос превращает моющее средство в пену и подаёт её без нажатия на дозатор.': 'Инфрақызыл датчик қолдың қозғалысын анықтайды. Кіріктірілген сорғы жуғыш затты көбікке айналдырады. Көбік алу үшін дозаторды басудың қажеті жоқ.',
     'Мойки': 'Мойкалар',
     'Раковины для ванной': 'Жуынатын бөлме раковиналары',
     'Смесители': 'Араластырғыштар',
@@ -1020,6 +1021,25 @@
         font-family: "GothamProMedium", Arial, Helvetica, sans-serif !important;
         font-weight: 400 !important;
         letter-spacing: 0 !important;
+      }
+
+      @font-face {
+        font-family: "OMOIKIRI RU Regular";
+        src: url("/assets/fonts/GothamProRegular.woff") format("woff");
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "OMOIKIRI RU Medium";
+        src: url("/assets/fonts/GothamProMedium.woff") format("woff");
+        font-display: swap;
+      }
+      html:lang(ru) #menu-top_menu a {
+        font-family: "OMOIKIRI RU Regular", Arial, sans-serif !important;
+        letter-spacing: 0.075em !important;
+      }
+      html:lang(ru) .top_nav a[href^="tel:"],
+      html:lang(ru) h1.prod_title {
+        font-family: "OMOIKIRI RU Medium", Arial, sans-serif !important;
       }
 
       main > .mob_cont {
