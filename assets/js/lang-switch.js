@@ -8,6 +8,7 @@
   const textStore = new Map();
   const attributeStore = new Map();
   let searchIndexPromise = null;
+  let searchCatalogPromise = null;
 
   const exactMap = {
     'Инфракрасный датчик реагирует на движение руки. Встроенный насос превращает моющее средство в пену и подаёт её без нажатия на дозатор.': 'Инфрақызыл датчик қолдың қозғалысын анықтайды. Кіріктірілген сорғы жуғыш затты көбікке айналдырады. Көбік алу үшін дозаторды басудың қажеті жоқ.',
@@ -2406,9 +2407,26 @@
     return String(value || '').toLocaleLowerCase('ru').replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
   }
 
-  function productHref(item) {
+  function loadSearchCatalog() {
+    if (!searchCatalogPromise) {
+      searchCatalogPromise = fetch(ROOT + 'assets/data/admin-full-catalog.json')
+        .then(response => {
+          if (!response.ok) throw new Error('Catalog unavailable');
+          return response.json();
+        })
+        .catch(() => {
+          searchCatalogPromise = null;
+          return [];
+        });
+    }
+    return searchCatalogPromise;
+  }
+
+  function productHref(item, color) {
     const catalogRoot = new URL(ROOT || './', window.location.href);
-    return new URL(item.url.replace(/^\/+/, ''), catalogRoot).href;
+    const url = new URL(item.url.replace(/^\/+/, ''), catalogRoot);
+    if (color) url.searchParams.set('attribute_pa_color', color);
+    return url.href;
   }
 
   function renderHighlight(title, query) {
@@ -2450,13 +2468,15 @@
         const skus = (item.skus || []).map(normalizeSearch);
         const category = normalizeSearch(item.category);
         let score = 99;
-        if (title === q) score = 0;
+        const exactSku = [item.sku, ...(item.skus || [])].find(value => normalizeSearch(value) === q);
+        if (exactSku) score = -1;
+        else if (title === q) score = 0;
         else if (title.startsWith(q)) score = 1;
         else if (sku.startsWith(q) || skus.some((value) => value.startsWith(q))) score = 2;
         else if (title.includes(q)) score = 3;
         else if (sku.includes(q) || skus.some((value) => value.includes(q))) score = 4;
         else if (category.includes(q) || (categoryAliases[item.category] || []).some((alias) => alias.includes(q))) score = 5;
-        return { item, score };
+        return { item: exactSku ? { ...item, exactSku } : item, score };
       })
       .filter((entry) => entry.score < 99)
       .sort((a, b) => a.score - b.score || a.item.title.localeCompare(b.item.title, 'ru', { sensitivity: 'base', numeric: true }))
@@ -2538,7 +2558,7 @@
     const ruSearchFile = ruSearchFiles[normalizeSearch(query)];
     Promise.all([
       loadSearchIndex(),
-      optionalJson('assets/data/admin-full-catalog.json', []),
+      loadSearchCatalog(),
       optionalJson('assets/data/search-facets.json?v=20261026-flexhose', {}),
       optionalJson('api/prices', { bySlug: {} }),
       optionalJson('assets/data/search-color-swatches.json', {}),
@@ -2796,7 +2816,7 @@
         grid.replaceChildren();
         const favorites = readFavorites();
         for (const { item, variants } of visible) {
-          const preferredColor = !state.color ? ruResultBySlug.get(item.slug)?.color : '';
+          const preferredColor = !state.color ? (variants.find(v => item.exactSku && v.sku === item.exactSku)?.color || ruResultBySlug.get(item.slug)?.color) : '';
           const variant = variants.find((entry) => entry.color === preferredColor &&
             entry.price >= state.minPrice && entry.price <= state.maxPrice) ||
             variants.find((entry) => (!state.color || entry.color === state.color) &&
@@ -2905,7 +2925,7 @@
     });
   }
 
-  function renderSuggestions(items, query) {
+  function renderSuggestions(items, query, catalog = []) {
     const box = createSuggestionsBox();
     const normalizedQuery = normalizeSearch(query);
     if (!normalizedQuery || (normalizedQuery.length < 2 && !/^\d$/.test(normalizedQuery))) {
@@ -2922,8 +2942,10 @@
 
     box.innerHTML = items.map((item) => {
       const skus = [item.sku].concat(item.skus || []).filter(Boolean);
-      const sku = skus[0] ? ' (SKU: ' + skus[0] + ')' : '';
-      return '<a class="dealer-search-suggestion" role="option" href="' + productHref(item) + '">' +
+      const displaySku = item.exactSku || skus[0];
+      const sku = displaySku ? ' (SKU: ' + displaySku + ')' : '';
+      const variant = item.exactSku && catalog.find(p => p.slug === item.slug)?.variations?.find(v => v.sku === item.exactSku);
+      return '<a class="dealer-search-suggestion" role="option" href="' + productHref(item, variant?.color) + '">' +
         '<img src="' + item.image + '" alt="">' +
         '<span>' +
           '<span class="dealer-search-suggestion-title">' + renderHighlight(item.title, query) + '</span>' +
@@ -2943,8 +2965,11 @@
     const update = () => {
       const query = input.value;
       loadSearchIndex()
-        .then((index) => {
-          if (input.value === query) renderSuggestions(searchMatches(index, query), query);
+        .then(async (index) => {
+          if (input.value !== query) return;
+          const matches = searchMatches(index, query);
+          const catalog = matches.some(item => item.exactSku) ? await loadSearchCatalog() : [];
+          if (input.value === query) renderSuggestions(matches, query, catalog);
         })
         .catch(() => {
           if (input.value === query) renderSuggestions([], query);
