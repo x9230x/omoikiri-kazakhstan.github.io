@@ -1577,12 +1577,12 @@
     );
   }
 
-  function productDisplayTitle(value) {
+  function productDisplayTitle(value, displayCode = selectedColorDisplayCode()) {
     const title = cleanProductTitle(value);
     if (isDisposerProduct()) return title;
     if (!isTapProduct() && !isSinkProduct() && !isBathSinkProduct() && !isDispenserProduct() && !isAccessoryProduct()) return title;
 
-    let code = selectedColorDisplayCode();
+    let code = displayCode;
     if (/^(wod|wood|wd)$/i.test(code)) code = '';
 
     if (isSinkProduct() || isBathSinkProduct() || isDispenserProduct() || isAccessoryProduct()) {
@@ -1628,6 +1628,18 @@
     }
   }
 
+  function normalizeHeading() {
+    const requested = userChangedColor ? '' : requestedColorCode();
+    const valid = requested && !isDiscontinuedSlugColor(productSlug(), requested) &&
+      Array.from(document.querySelector('select[name="attribute_pa_color"]')?.options || [])
+        .some(option => option.value === requested);
+    document.querySelectorAll('.prod_title, h1.product_title').forEach((node) => {
+      node.querySelectorAll('.current_color, .painted').forEach(span => span.remove());
+      const displayTitle = productDisplayTitle(node.textContent, valid ? requested.toUpperCase() : undefined);
+      if (displayTitle && node.textContent.trim() !== displayTitle) node.textContent = displayTitle;
+    });
+  }
+
   function normalizeTitleAndButtons() {
     document.querySelectorAll('.current_color, .painted').forEach((node) => {
       node.textContent = '';
@@ -1639,12 +1651,7 @@
       if (cleaned !== node.textContent) node.textContent = cleaned;
     });
 
-    document.querySelectorAll('.prod_title, h1.product_title').forEach((node) => {
-      const displayTitle = productDisplayTitle(node.textContent);
-      if (displayTitle && node.textContent.trim() !== displayTitle) {
-        node.textContent = displayTitle;
-      }
-    });
+    normalizeHeading();
 
     document.querySelectorAll('.single_add_to_cart_button, button[name="add-to-cart"]').forEach((button) => {
       const text = button.textContent.trim();
@@ -2314,6 +2321,7 @@
     });
   }
 
+  if (requestedColorCode()) normalizeHeading();
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
