@@ -2407,11 +2407,8 @@
   }
 
   function productHref(item) {
-    try {
-      return new URL(ROOT + item.url, window.location.href).href;
-    } catch {
-      return ROOT + item.url;
-    }
+    const catalogRoot = new URL(ROOT || './', window.location.href);
+    return new URL(item.url.replace(/^\/+/, ''), catalogRoot).href;
   }
 
   function renderHighlight(title, query) {
