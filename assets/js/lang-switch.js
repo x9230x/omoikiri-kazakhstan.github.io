@@ -2925,6 +2925,10 @@
     });
   }
 
+  function exactSkuVariant(item, catalog) {
+    return item.exactSku && catalog.find(p => p.slug === item.slug)?.variations?.find(v => v.sku === item.exactSku);
+  }
+
   function renderSuggestions(items, query, catalog = []) {
     const box = createSuggestionsBox();
     const normalizedQuery = normalizeSearch(query);
@@ -2944,7 +2948,7 @@
       const skus = [item.sku].concat(item.skus || []).filter(Boolean);
       const displaySku = item.exactSku || skus[0];
       const sku = displaySku ? ' (SKU: ' + displaySku + ')' : '';
-      const variant = item.exactSku && catalog.find(p => p.slug === item.slug)?.variations?.find(v => v.sku === item.exactSku);
+      const variant = exactSkuVariant(item, catalog);
       return '<a class="dealer-search-suggestion" role="option" href="' + productHref(item, variant?.color) + '">' +
         '<img src="' + item.image + '" alt="">' +
         '<span>' +
@@ -2979,10 +2983,28 @@
     input.addEventListener('input', update);
     input.addEventListener('focus', update);
     if (form) {
-      form.addEventListener('submit', (event) => {
+      form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const query = input.value.trim();
-        if (query) window.location.href = ROOT + '?s=' + encodeURIComponent(query);
+        if (!query) return;
+        let target = ROOT + '?s=' + encodeURIComponent(query);
+        if (/^\d+(?:-\d+)?$/.test(query)) {
+          try {
+            const matches = searchMatches(await loadSearchIndex(), query, 2).filter(item => item.exactSku);
+            if (matches.length === 1) {
+              const item = matches[0];
+              const catalog = await loadSearchCatalog();
+              const variant = exactSkuVariant(item, catalog);
+              const product = catalog.find(p => p.slug === item.slug);
+              if (variant || (product && product.sku === query && !product.variations?.length)) {
+                target = productHref(item, variant?.color);
+              }
+            }
+          } catch {
+            // Keep the results page available when the search index cannot be loaded.
+          }
+        }
+        if (input.value.trim() === query) window.location.href = target;
       });
     }
 
